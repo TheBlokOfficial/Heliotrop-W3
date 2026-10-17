@@ -12,8 +12,8 @@ akceptacji i źródła: [spec](spec/heliotrop-spec.md). Rozstrzygnięcia: [decis
 ## Następne kroki
 
 - [ ] **1. Zmiana nazwy w grze:** test dymny po wdrożeniu `modHeliotrop`
-  ([checklista](testing.md#bieżąca-checklista-zmiana-nazwy-na-heliotrop)). Po scaleniu autor zmienia nazwę
-  repo na GitHubie i katalogu lokalnego, architekt ustawia `remote`.
+  ([checklista](testing.md#bieżąca-checklista-zmiana-nazwy-na-heliotrop)); autor zmienia nazwę repo na GitHubie
+  i katalogu lokalnego (`D:\Projekty\heliotrop`) przy zamkniętej sesji, architekt ustawia `remote`.
 - [ ] **2. Nadpisania XML** (spec, sekcja 3): czy DLC z nadpisaniem da się napisać ręcznie, bez REDkit,
   i wdrożyć `deploy.ps1`; czy luźny XML w `mods\` działa w 5.0. Próba: cena bazowa jednego przedmiotu.
   Gotowe, gdy: zmiana widoczna w tooltipie i u kupca, usunięcie DLC przywraca vanillę, zapis się wczytuje.
