@@ -45,9 +45,8 @@ Posiadanie daje recepturę, starty i stół:
   z recepturą powielania.
 - [ ] Nowa gra: po otrzymaniu Puszczyka w prologu jest na liście alchemii.
 - [ ] Dodanie receptury z posiadania nie pokazuje komunikatu „Nowa receptura”.
-- [ ] Nowa gra HoS i B&W (bez regresji): menu alchemii pokazuje receptury startowych przedmiotów (także
-  poz. 1 i wywary), da się je uwarzyć ponownie. Istniejący zapis po starcie dodatku (bez moda) — po
-  wczytaniu z modem to samo.
+- [ ] Nowa gra HoS: menu alchemii pokazuje receptury startowych przedmiotów (także poz. 1 i wywary), da się
+  je uwarzyć ponownie.
 - [ ] Corvo Bianco, stół włączony, medytacja: questowa mikstura lub bomba dostaje +1 ponad max, consumable nie.
 
 ## Potwierdzone w grze
@@ -57,6 +56,8 @@ Posiadanie daje recepturę, starty i stół:
 - `@addMethod` działa na `CInventoryComponent`; `@wrapMethod` bez klasy na globalnej funkcji się kompiluje.
 - Medytacja nie odnawia mikstur ani bomb (także na starcie HoS) i nie pokazuje komunikatu o odnowieniu.
 - Posiadaną miksturę można uwarzyć ponownie; mikstura z 0 dawek zostaje w ekwipunku.
+- Nowa gra B&W: menu alchemii od razu pokazuje receptury całego zestawu startowego; zapis bez tych receptur
+  dostaje je po wczytaniu.
 - Po zdjęciu skilla Optymalizacja vanilla przycina nadmiar bomb; zapis z nadmiarem pokazuje np. `5/3`, nie
   odnawia się, nadmiar schodzi przy użyciu.
 

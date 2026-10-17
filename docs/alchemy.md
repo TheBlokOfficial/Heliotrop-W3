@@ -34,7 +34,7 @@ Consumable = singleton **i** (bomba (`category == petard`) **lub** tag `Potion` 
 | Czy wolno warzyć: `W3AlchemyManager.CanCookRecipe` (`alchemyManager.ws:141`) | `EAE_CannotCookMore` dla posiadanych | `@replaceMethod`: posiadany consumable zablokowany tylko przy pełnej kieszeni |
 | Warzenie: `CookItem` (`alchemyManager.ws:208`) | nowy przedmiot max, posiadany bez zmian | `@wrapMethod`: po vanilli każdy egzemplarz poniżej limitu → `SingletonItemSetAmmo(max)` |
 | Próba warzenia: `CR4AlchemyMenu.CreateItem` (`alchemyMenu.ws:332`) | `panel_alchemy_exception_already_cooked` | `@wrapMethod`: przy pełnej kieszeni `HT_FullStockText` bez wołania vanilli; po warzeniu przeładowanie listy |
-| Pozycje menu: `CR4AlchemyMenu.PopulateData` (prywatna, `alchemyMenu.ws:386`) | `cantCookReason` z `AlchemyExceptionToString` (`:505`) | `@replaceMethod`, kopia vanilli; przy pełnej kieszeni `cantCookReason` = `HT_FullStockText` |
+| Pozycje menu: `CR4AlchemyMenu.PopulateData` (prywatna, `alchemyMenu.ws:386`) | `cantCookReason` z `AlchemyExceptionToString` (`:505`) | `@replaceMethod`, kopia vanilli; przy pełnej kieszeni `cantCookReason` = `HT_FullStockText`, a `canCookStatusForFilter` według składników (`HT_HasIngredients`) — pozycja pod „Posiada / Brak składników” zamiast „Już wykonane” |
 | Składniki receptury | | [sekcja niżej](#receptury-wybór-i-tabela) |
 
 ## Receptury: wybór i tabela
@@ -68,7 +68,8 @@ W3 nie ma zamienników składników: `CanCookRecipe` sprawdza po nazwie.
 - **Menu:** `GetRecipes` wymusza `forceAll = true` (`alchemyManager.ws:398`) — widać wszystkie poznane
   receptury, także niższego poziomu (blokuje je `CanCookRecipe`). Status `EAE_CannotCookMore` chowa pozycję
   pod filtrem „Już wykonane” (Flash, domyślnie wyłączony; `canCookStatusForFilter`, `alchemyMenu.ws:459/514`).
-  Żeby zmienić tylko tekst pozycji, zmieniaj `cantCookReason`, nie status.
+  Filtr czyta osobny status (`canCookStatusForFilter`, z `CanCookRecipe(…, true)`, `:459`), więc filtr
+  i napis/blokadę (`canCookStatus`, `cantCookReason`) da się ustawić niezależnie.
 - **Tekst „already cooked”** (`AlchemyExceptionToString`, `alchemyTypes.ws:103`) trafia do menu, komunikatu
   przy warzeniu i HUD przy lootcie posiadanego singletona (`inventoryComponent.ws:777`, bez zmian).
 - **Receptury od startu nowej gry** (`playerWitcher.ws:260`): Jaskółka 1, Kot 1, Biały Miód 1, Samum 1,

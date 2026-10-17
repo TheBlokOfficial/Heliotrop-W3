@@ -92,9 +92,11 @@ są w systemie.
 
 ### Tekst przy pełnej kieszeni
 Consumable z kompletem dawek dostaje w komunikacie i w prawym panelu menu „Masz już wszystkie dawki” /
-„Already fully stocked”. Powód: vanillowy „Już masz ten przedmiot” znaczy „uwarzone na zawsze”. Status
-i filtr „Już wykonane” bez zmian. Tekst wg języka gry w skrypcie (PL, reszta EN), bo `.w3strings` są
-szyfrowane i nie ma narzędzia. Odrzucone: filtr „Uzupełniono” — wymaga zmian we Flashu.
+„Already fully stocked” i stoi pod filtrem według składników („Posiada” / „Brak składników”), nie pod
+„Już wykonane”. Powód: vanillowy „Już masz ten przedmiot” i „Już wykonane” znaczą „uwarzone na zawsze” —
+zostają dla niższych poziomów wypartych przez posiadany wyższy (mikstura to jedna linia). Tekst wg języka
+gry w skrypcie (PL, reszta EN), bo `.w3strings` są szyfrowane i nie ma narzędzia. Odrzucone: czwarty filtr
+„Uzupełniono” — wymaga zmian we Flashu; ukrycie niższych poziomów — łamie vanillowy filtr bez potrzeby.
 
 ### Dwa poziomy mikstury naraz na liście
 Niepełna Jaskółka 1 (dolewka) i znana receptura Jaskółki 2 (ulepszenie) widoczne obok siebie; w ekwipunku

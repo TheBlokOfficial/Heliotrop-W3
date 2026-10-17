@@ -61,9 +61,9 @@ function CreateItem( recipeIndex : int )
 		UpdateItemsById(recipeIndex);
 }
 
-// Vanilla, except the cantCookReason of a consumable at full stock is HT_FullStockText().
-// Replaced because the entry array goes to Flash inside the method and cantCookReason is
-// set there; canCookStatus stays untouched (the menu filters read it).
+// Vanilla, except for a consumable at full stock: cantCookReason is HT_FullStockText() and
+// its filter status follows the ingredients. Replaced because the entry array goes to Flash
+// inside the method; canCookStatus stays untouched.
 @replaceMethod(CR4AlchemyMenu)
 function PopulateData()
 {
@@ -139,6 +139,16 @@ function PopulateData()
 
 		canCraftResult = m_alchemyManager.CanCookRecipe(recipe.recipeName);
 		canCraftResultFilters = m_alchemyManager.CanCookRecipe(recipe.recipeName, true);
+
+		// A consumable at full stock is listed under the ingredient filters, so "Already brewed"
+		// keeps only what it means in vanilla: lower levels superseded by an owned higher one.
+		if(canCraftResultFilters == EAE_CannotCookMore && HT_IsFullStock(recipe.cookedItemName))
+		{
+			if(m_alchemyManager.HT_HasIngredients(recipe))
+				canCraftResultFilters = EAE_NoException;
+			else
+				canCraftResultFilters = EAE_NotEnoughIngredients;
+		}
 
 
 		cookableCount = 0;
@@ -218,12 +228,11 @@ function PopulateData()
 @replaceMethod(W3AlchemyManager)
 function CanCookRecipe(recipeName : name, optional ignorePlayerState:bool) : EAlchemyExceptions
 {
-	var i, cnt, itemLevel : int;
+	var i, itemLevel : int;
 	var recipe : SAlchemyRecipe;
 	var items  : array<SItemUniqueId>;
 	var itemType : string;
 	var itemName : name;
-	var dm : CDefinitionsManagerAccessor;
 	var isConsumable : bool;
 
 	if(!GetRecipe(recipeName, recipe))
@@ -262,6 +271,20 @@ function CanCookRecipe(recipeName : name, optional ignorePlayerState:bool) : EAl
 		}
 	}
 
+	if(!HT_HasIngredients(recipe))
+		return EAE_NotEnoughIngredients;
+
+	return EAE_NoException;
+}
+
+// The ingredient check of CanCookRecipe, also used by the menu filters.
+@addMethod(W3AlchemyManager)
+function HT_HasIngredients(recipe : SAlchemyRecipe) : bool
+{
+	var i, cnt : int;
+	var itemName : name;
+	var dm : CDefinitionsManagerAccessor;
+
 	dm = theGame.GetDefinitionsManager();
 
 	for(i=0; i<recipe.requiredIngredients.Size(); i+=1)
@@ -278,11 +301,9 @@ function CanCookRecipe(recipeName : name, optional ignorePlayerState:bool) : EAl
 		}
 
 		if(cnt < recipe.requiredIngredients[i].quantity)
-		{
-			return EAE_NotEnoughIngredients;
-		}
+			return false;
 	}
-	return EAE_NoException;
+	return true;
 }
 
 // One brew fills the item up to its limit, as meditation did in vanilla.
