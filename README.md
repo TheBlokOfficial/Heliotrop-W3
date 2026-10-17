@@ -27,9 +27,9 @@ Zioła, oleje, ekwipunek, craft i reszta ekonomii są vanilla, dopóki autor ich
 Czytaj według intencji; gdy litera i intencja się rozjeżdżają, powiedz to autorowi.
 
 Globalne:
-- **G1 Wygląda jak vanilla.** Zero własnego renderowania i nakładek, żadnego mod-smellu. Wolno dodać element
-  do istniejącego systemu gry, jeśli wygląda jak vanilla (wpis PL + EN w istniejącym miejscu UI) — ale
-  najpierw szukaj istniejącego klucza lokalizacji.
+- **G1 Wygląda profesjonalnie.** Żadnego mod-smellu. Nowy element UI, grafika czy tekst wolno dodać, jeśli
+  stylem i jakością pasują do gry — jak od twórców gry, nie dorobione na kolanie. Najpierw szukaj istniejącego
+  elementu i klucza lokalizacji; teksty PL + EN.
 - **G2 Save bez śladu moda.** Mod nie zapisuje nic własnego (pól `saved`, `@addField`, faktów, tagów); po
   usunięciu moda gra działa.
 - **G3 Zgodność z innymi modami nie jest wymogiem** (autor gra bez innych modów).
@@ -47,8 +47,9 @@ M1 Alchemia:
 
 ## Słownik
 
-- **Mod-smell** — coś, co gracz może zobaczyć bez porównania z vanillą: nowy element UI, rozbieżność między UI
-  a działaniem (cena z tooltipu ≠ pobrana), zachowanie łamiące wiarygodność świata, tekst bez wpisu PL + EN.
+- **Mod-smell** — coś, co wygląda na zrobione na kolanie: element UI albo grafika odstająca od gry stylem lub
+  jakością, rozbieżność między UI a działaniem (cena z tooltipu ≠ pobrana), zachowanie łamiące wiarygodność
+  świata, tekst bez wpisu PL + EN. Widoczna zmiana sama w sobie nie jest mod-smellem.
 - **Poziomy** — „poziom” bez przydawki jest zabroniony: **poziom mikstury** (1–3, np. Jaskółka → Wzmocniona →
   Doskonała), **poziom Geralta**, **poziom przeciwnika** (vanilla), **poziom bojowy** (M3: steruje statystykami),
   **poziom XP** (M3: steruje karą XP), **poziom zadania**.

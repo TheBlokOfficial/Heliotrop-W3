@@ -16,7 +16,7 @@ Mod obejmuje każdy obszar, który autor uzna za potrzebny do zmiany, pod warunk
 
 Zioła, oleje, ekwipunek, craft i reszta ekonomii są poza zakresem, dopóki autor ich nie doda.
 
-**Zasady globalne:** G1 wygląda jak vanilla (zero własnego renderowania, tylko wpisy PL + EN w istniejących miejscach UI). G2 save bez śladu moda (mod nie zapisuje nic własnego). G3 zgodność z innymi modami nie jest wymogiem. G4 moduły są niezależne i da się je usunąć osobno. G5 poza zakresem modułu jest vanilla. Dotychczasowe zasady 1–2 z README (dawki tylko z warzenia, odblokowanie i powielenie) dotyczą wyłącznie M1.
+**Zasady globalne:** G1 wygląda profesjonalnie (nowe elementy UI i grafiki stylem i jakością jak w grze; teksty PL + EN). G2 save bez śladu moda (mod nie zapisuje nic własnego). G3 zgodność z innymi modami nie jest wymogiem. G4 moduły są niezależne i da się je usunąć osobno. G5 poza zakresem modułu jest vanilla. Dotychczasowe zasady 1–2 z README (dawki tylko z warzenia, odblokowanie i powielenie) dotyczą wyłącznie M1.
 
 **Mod-smell** to coś, co gracz może zobaczyć bez porównania z vanillą: nowy element UI, rozbieżność między UI a faktycznym działaniem (np. cena z tooltipu ≠ pobrana), zachowanie łamiące wiarygodność świata albo tekst bez wpisu PL + EN. Każdy moduł ma w kryteriach punkt „brak mod-smellu”.
 
