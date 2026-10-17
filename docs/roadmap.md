@@ -1,27 +1,37 @@
-# Roadmapa — ConsumableAlchemy
+# Roadmapa — Heliotrop
 
-Co dalej: to, czego jeszcze nie zbudowano, i pytania czekające na autora. Rozstrzygnięcia:
-[decisions.md](decisions.md).
+Co dalej: to, czego jeszcze nie zbudowano, i pytania czekające na autora. Koncepcja M2 i M3, kryteria
+akceptacji i źródła: [spec](spec/heliotrop-spec.md). Rozstrzygnięcia: [decisions.md](decisions.md).
 
 ## Stan
 
-Kod (warzenie napełnia do limitu, limity vanilli, receptury z tabeli, receptury startów dodatków, stół
-w Corvo Bianco, tekst przy pełnej kieszeni) działa w grze. Dopracowana tabela receptur
-([recipes.md](recipes.md#obecna-tabela)) czeka na ocenę autora w zwykłej grze. Poza tym nic nie jest
-zaplanowane; pomysły spoza zakresu i wydanie są odrzucone w [decisions.md](decisions.md).
+- **M1 Alchemia** — działa w grze ([alchemy.md](alchemy.md)). Tabela receptur czeka na ocenę autora w zwykłej
+  grze; część checklisty niesprawdzona ([testing.md](testing.md#m1--niesprawdzone-punkty)).
+- **M2 Ekonomia, M3 Poziomy** — tylko koncepcja w specu.
 
 ## Następne kroki
 
-- [ ] **1. Receptury w praktyce:** autor gra z modem i ocenia receptury i koszt powielenia. Pomoc:
-  `report.py` (pole `note` uzasadnia każdą recepturę). Najpierw sprawdzić wyzwalacze powrotu w rozstrzygnięciach
-  ([alkohol](decisions.md#alkohol-tylko-jako-składnik), [części potworów](decisions.md#części-potworów-według-wysiłku)).
-  Uwagi wracają do tabeli jednym przejściem. Gotowe, gdy: autor zaakceptował receptury.
-- [ ] **2. Pozostałe punkty checklisty** z [testing.md](testing.md), sprawdzane przy okazji grania (degradacja,
-  nowa gra HoS i B&W). Gotowe, gdy: checklista odhaczona, wyniki w „Potwierdzone w grze”.
+- [ ] **1. Zmiana nazwy w grze:** test dymny po wdrożeniu `modHeliotrop`
+  ([checklista](testing.md#bieżąca-checklista-zmiana-nazwy-na-heliotrop)). Po scaleniu autor zmienia nazwę
+  repo na GitHubie i katalogu lokalnego, architekt ustawia `remote`.
+- [ ] **2. Nadpisania XML** (spec, sekcja 3): czy DLC z nadpisaniem da się napisać ręcznie, bez REDkit,
+  i wdrożyć `deploy.ps1`; czy luźny XML w `mods\` działa w 5.0. Próba: cena bazowa jednego przedmiotu.
+  Gotowe, gdy: zmiana widoczna w tooltipie i u kupca, usunięcie DLC przywraca vanillę, zapis się wczytuje.
+- [ ] **3. Research M2** z danych gry: wzór ceny u kupca i skupu, która dźwignia daje nadwyżkę, kto i gdzie
+  sprzedaje jedzenie i alkohole z receptur, liczba R (mediana nagród za zlecenia). Wynik: `docs/economy.md`
+  i tabela do decyzji autora.
+- [ ] **4. Research M3** — niewiadome ze specu (sekcja 5): poziom NPC a statystyki, XP za zabójstwo i zadanie,
+  krzywa XP, wyjątki, loot a poziom, poziom w UI, różnice między typami potworów. Wynik: `docs/levels.md`.
+- [ ] **M1 w praktyce** (przy okazji grania): autor ocenia receptury i koszt powielenia (pomoc: `report.py`,
+  pole `note`), odhacza checklistę M1. Wyzwalacz powrotu
+  [części potworów](decisions.md#części-potworów-według-wysiłku) do sprawdzenia.
 
 ## Do decyzji autora
 
-Brak otwartych pytań.
+Ze specu (sekcja 6), w miarę postępu researchu: zależność od REDkit (po kroku 2); minimalna liczba kupców
+alkoholu na region i progi kosztowe (po kroku 3); limit skoku poziomów Geralta za jedno zadanie, zakres różnic
+między typami potworów, zasady dla wyjątków i sposób ukrycia poziomu w każdym miejscu UI (po kroku 4);
+rozszerzenie zakresu o zioła i inne obszary.
 
 ## Szlif
 
