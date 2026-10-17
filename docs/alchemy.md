@@ -29,7 +29,7 @@ Consumable = singleton **i** (bomba (`category == petard`) **lub** tag `Potion` 
 | Alkohol i powiadomienia: `SingletonItemsRefillAmmo` (`:3641`) / `NoAlco`, sterowane prywatnym `HasNotFilledSingletonItem` (`:3712`) | | `@replaceMethod HasNotFilledSingletonItem`: pomija consumables |
 | Tutorial „uzupełnij alkoholem”: `SingletonItemRemoveAmmo` (`:3749`) dodaje fakt `tut_alch_refill` | | `@replaceMethod`: nie dla consumables |
 | Stół w Corvo Bianco: `ManageSingletonItemsBonus` (`:3832`) z `ApplyAlchemyTableBuff` (`quest_function.ws:7927`) | +1 ponad max | `@replaceMethod`: kopia vanilli z pominięciem consumables |
-| Samodzielne starty: `StandaloneEp1_1` / `StandaloneEp2_1` (`playerWitcher.ws:11428` / `:11930`); `ApplyPatchFixes` (`:738`, każde wczytanie zapisu) | starty czyszczą receptury i dają zestaw startowy | `@wrapMethod` na trzech: uczą receptur posiadanych consumables ([niżej](#posiadany-consumable-znana-receptura)) |
+| Wczytanie zapisu: `ApplyPatchFixes` (`playerWitcher.ws:738`, wołane przy `spawnData.restored`, `:365`) | poprawki zapisów | `@wrapMethod`: uczy receptur posiadanych consumables ([niżej](#posiadany-consumable-znana-receptura)) |
 | Loot i zakup: `GiveItemTo` (`:745`) | posiadany singleton → odmowa „already cooked” | bez zmian ([powód](decisions.md#pozyskanie-poza-warzeniem-jak-w-vanilli)) |
 | Czy wolno warzyć: `W3AlchemyManager.CanCookRecipe` (`alchemyManager.ws:141`) | `EAE_CannotCookMore` dla posiadanych | `@replaceMethod`: posiadany consumable zablokowany tylko przy pełnej kieszeni |
 | Warzenie: `CookItem` (`alchemyManager.ws:208`) | nowy przedmiot max, posiadany bez zmian | `@wrapMethod`: po vanilli każdy egzemplarz poniżej limitu → `SingletonItemSetAmmo(max)` |
@@ -90,9 +90,11 @@ pomija przedmiot, gdy znana jest którakolwiek receptura, która go warzy. Woła
 - `SingletonItemRefillAmmo`, gałąź inicjalizacji — każde dodanie do ekwipunku gracza (quest, łup, zakup,
   start): `HT_LearnRecipeOfConsumable(nazwa)`;
 - `ApplyPatchFixes` — każde wczytanie zapisu: `HT_LearnRecipesOfOwnedConsumables()` (cały ekwipunek;
-  naprawa zapisów sprzed reguły);
-- `StandaloneEp1_1` (HoS) i `StandaloneEp2_1` (B&W): start czyści receptury po dodaniu zestawu (ok. 20
-  przedmiotów), więc przejście ekwipunku musi być po vanilli.
+  naprawa zapisów sprzed reguły).
+
+Samodzielne starty dodatków (`StandaloneEp1_1` HoS / `StandaloneEp2_1` B&W) nie wymagają osobnego
+zaczepienia: czyszczą receptury (`RemoveAllAlchemyRecipes`, `playerWitcher.ws:11595` / `:12090`) przed
+dodaniem ok. 20 mikstur i bomb (`:11662` / `:12157`), więc każda dostaje recepturę przy dodaniu.
 
 ## Degradacja
 
