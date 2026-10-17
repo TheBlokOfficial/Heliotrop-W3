@@ -75,10 +75,14 @@ daje max + 1 — dawka ponad limit to nowa mechanika.
 ### Wywar Wodnej Baby jak w vanilli
 Darmowa dawka przy nałożeniu i utrata opłaconej przy wygaśnięciu zostają (A3).
 
-### Starty dodatków z recepturami
-Samodzielny start HoS / B&W daje recepturę każdego startowego consumable bez znanej receptury; bez tego
-zestaw startowy byłby jednorazowy. Odrzucone: receptura tylko dla poz. ≥ 2 (nie pokrywa poz. 1 i wywarów);
-warzenie bez receptury (niespójność menu i tooltipów).
+### Posiadanie daje recepturę
+Posiadany consumable ma znaną recepturę: brakującą dodaje się po cichu przy dodaniu przedmiotu i przy
+każdym wczytaniu zapisu. W vanilli posiadaną miksturę odnawia medytacja, w modzie dawki daje tylko warzenie,
+więc przedmiot bez receptury byłby jednorazowy (quest prologu daje Puszczyka, starty HoS / B&W ok. 20
+przedmiotów, dalej bomby dwimerytowe, Czarna Krew, Jaskółka). Po cichu, bo vanilla też nie ogłasza dodania
+consumable; receptury te liczą się do statystyk osiągnięć. Odrzucone: łatanie przypadek po przypadku
+(źródeł w questach nie da się wyliczyć); komunikat „Nowa receptura”; receptura tylko dla poz. ≥ 2 (nie
+pokrywa poz. 1 i wywarów); warzenie bez receptury (niespójność menu i tooltipów).
 
 ### Przedmioty specjalne poza systemem
 `Pops Antidote` (przedmiot zadania q303 bez tagu `Quest`) i `ReinaldsPhiltre` (bez receptury) zostają

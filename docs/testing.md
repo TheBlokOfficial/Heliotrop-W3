@@ -37,9 +37,14 @@ Degradacja (G2):
 - [ ] Po usunięciu moda zapis się wczytuje; mikstura 0/x odnawia się medytacją; bomba ponad max schodzi
   przy użyciu.
 
-Samodzielne starty i stół:
-- [ ] Nowa gra HoS i B&W: menu alchemii pokazuje receptury startowych przedmiotów (także poz. 1 i wywary),
-  da się je uwarzyć ponownie. Istniejący zapis po starcie dodatku (bez moda) — po wczytaniu z modem to samo.
+Posiadanie daje recepturę, starty i stół:
+- [ ] Zapis z Puszczykiem 0 dawek, bez jego receptury → po wczytaniu Puszczyk jest na liście alchemii
+  z recepturą powielania.
+- [ ] Nowa gra: po otrzymaniu Puszczyka w prologu jest na liście alchemii.
+- [ ] Dodanie receptury z posiadania nie pokazuje komunikatu „Nowa receptura”.
+- [ ] Nowa gra HoS i B&W (bez regresji): menu alchemii pokazuje receptury startowych przedmiotów (także
+  poz. 1 i wywary), da się je uwarzyć ponownie. Istniejący zapis po starcie dodatku (bez moda) — po
+  wczytaniu z modem to samo.
 - [ ] Corvo Bianco, stół włączony, medytacja: questowa mikstura lub bomba dostaje +1 ponad max, consumable nie.
 
 ## Potwierdzone w grze

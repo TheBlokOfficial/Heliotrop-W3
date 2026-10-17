@@ -6,8 +6,8 @@ Jak moduł działa, na czym opiera się w vanilli, dane receptur i narzędzia. Z
 
 Skrypty (`src/Heliotrop/content/scripts/local/`): `Heliotrop_Alchemy_common.ws` (klasyfikacja, tekst przy
 pełnej kieszeni), `_inventory.ws` (blokada odnawiania, alkohol i powiadomienia, stół w Corvo Bianco),
-`_brewing.ws` (menedżer i menu alchemii), `_recipes.ws` (wybór receptury), `_standalone.ws` (starty dodatków),
-`_recipes_table.ws` (generowany z tabeli receptur, nie edytować ręcznie).
+`_brewing.ws` (menedżer i menu alchemii), `_recipes.ws` (wybór receptury), `_owned.ws` (receptury
+posiadanych consumables), `_recipes_table.ws` (generowany z tabeli receptur, nie edytować ręcznie).
 
 ## Klasyfikacja — `HT_IsConsumableItemName`
 
@@ -22,14 +22,14 @@ Consumable = singleton **i** (bomba (`category == petard`) **lub** tag `Potion` 
 
 | Mechanika | Vanilla | Mod |
 |---|---|---|
-| Każde odnawianie (medytacja `MeditationRestoring` `playerWitcher.ws:10249`, łóżko, stół, `RecoverGeralt`, NG+ `:1191`, tutorial) przechodzi przez `SingletonItemRefillAmmo` (`inventoryComponent.ws:3575`) | ustawia max | `@wrapMethod`: zainicjalizowany consumable (`is_initialized != 0`) → nic; reszta (w tym inicjalizacja nowego przedmiotu) → vanilla |
+| Każde odnawianie (medytacja `MeditationRestoring` `playerWitcher.ws:10249`, łóżko, stół, `RecoverGeralt`, NG+ `:1191`, tutorial) przechodzi przez `SingletonItemRefillAmmo` (`inventoryComponent.ws:3575`) | ustawia max | `@wrapMethod`: zainicjalizowany consumable (`is_initialized != 0`) → nic; reszta → vanilla; inicjalizacja nowego consumable (`OnItemAdded` `:4817`) → vanilla, potem [receptura](#posiadany-consumable-znana-receptura) |
 | Inicjalizacja: `OnItemAdded` (`inventoryComponent.ws:4817`) woła odnawianie, potem `is_initialized = 1` | max | vanilla |
 | Limit: `SingletonItemGetMaxAmmo` (`:3779`) | atrybut `ammo` + bonusy | bez zmian |
 | Nadmiar ponad limit | przycina tylko przy zmianie skilla/zestawu (`SkillReduceBombAmmoBonus`, `r4Player.ws:11743`) | bez zmian ([powód](decisions.md#nadmiar-ponad-limit-zostaje)) |
 | Alkohol i powiadomienia: `SingletonItemsRefillAmmo` (`:3641`) / `NoAlco`, sterowane prywatnym `HasNotFilledSingletonItem` (`:3712`) | | `@replaceMethod HasNotFilledSingletonItem`: pomija consumables |
 | Tutorial „uzupełnij alkoholem”: `SingletonItemRemoveAmmo` (`:3749`) dodaje fakt `tut_alch_refill` | | `@replaceMethod`: nie dla consumables |
 | Stół w Corvo Bianco: `ManageSingletonItemsBonus` (`:3832`) z `ApplyAlchemyTableBuff` (`quest_function.ws:7927`) | +1 ponad max | `@replaceMethod`: kopia vanilli z pominięciem consumables |
-| Samodzielne starty: `StandaloneEp1_1` / `StandaloneEp2_1` (`playerWitcher.ws:11428` / `:11930`), `ApplyPatchFixes` (`:738`, przy wczytaniu zapisu) | czyszczą receptury, dają zestaw startowy | `@wrapMethod` na trzech ([niżej](#samodzielne-starty-dodatków)) |
+| Wczytanie zapisu: `ApplyPatchFixes` (`playerWitcher.ws:738`, wołane przy `spawnData.restored`, `:365`) | poprawki zapisów | `@wrapMethod`: uczy receptur posiadanych consumables ([niżej](#posiadany-consumable-znana-receptura)) |
 | Loot i zakup: `GiveItemTo` (`:745`) | posiadany singleton → odmowa „already cooked” | bez zmian ([powód](decisions.md#pozyskanie-poza-warzeniem-jak-w-vanilli)) |
 | Czy wolno warzyć: `W3AlchemyManager.CanCookRecipe` (`alchemyManager.ws:141`) | `EAE_CannotCookMore` dla posiadanych | `@replaceMethod`: posiadany consumable zablokowany tylko przy pełnej kieszeni |
 | Warzenie: `CookItem` (`alchemyManager.ws:208`) | nowy przedmiot max, posiadany bez zmian | `@wrapMethod`: po vanilli każdy egzemplarz poniżej limitu → `SingletonItemSetAmmo(max)` |
@@ -80,12 +80,21 @@ W3 nie ma zamienników składników: `CanCookRecipe` sprawdza po nazwie.
 - **Pełne dawki z pominięciem odnawiania:** `AddItemQuest` i pokrewne (`quest_function.ws:2016/2053/2135/5958/6004`)
   i przedmioty startowe nowej gry (`r4Player.ws:15482`) wołają wprost `SingletonItemSetAmmo(max)`. Nie łatać (A3).
 
-## Samodzielne starty dodatków
+## Posiadany consumable = znana receptura
 
-`StandaloneEp1_1` (HoS, fakt `standalone_ep1`) i `StandaloneEp2_1` (B&W, fakt `standalone_ep2`) czyszczą
-receptury i dają ok. 20 przedmiotów bez receptury. Mod po vanilli (oraz w `ApplyPatchFixes` przy wczytaniu
-zapisu z jednym z tych faktów) woła `HT_LearnRecipesOfOwnedConsumables`: każdy posiadany consumable bez znanej
-receptury dostaje ją (`AddAlchemyRecipe(r, true, true)`, `playerWitcher.ws:4851`, idempotentne). Nic w save'ie.
+Dawki daje tylko warzenie, więc consumable bez receptury byłby jednorazowy. Reguła: posiadany consumable
+ma znaną recepturę; brakującą dodaje się po cichu (`AddAlchemyRecipe(r, true, true)`,
+`playerWitcher.ws:4851`, idempotentne, bez komunikatu; liczy się do statystyk osiągnięć). Nic w save'ie.
+Mapowanie receptura → `cookedItem_name` z `alchemy_recipes` jest w `HT_LearnRecipesOfConsumables(nazwy)`;
+pomija przedmiot, gdy znana jest którakolwiek receptura, która go warzy. Wołają ją:
+- `SingletonItemRefillAmmo`, gałąź inicjalizacji — każde dodanie do ekwipunku gracza (quest, łup, zakup,
+  start): `HT_LearnRecipeOfConsumable(nazwa)`;
+- `ApplyPatchFixes` — każde wczytanie zapisu: `HT_LearnRecipesOfOwnedConsumables()` (cały ekwipunek;
+  naprawa zapisów sprzed reguły).
+
+Samodzielne starty dodatków (`StandaloneEp1_1` HoS / `StandaloneEp2_1` B&W) nie wymagają osobnego
+zaczepienia: czyszczą receptury (`RemoveAllAlchemyRecipes`, `playerWitcher.ws:11595` / `:12090`) przed
+dodaniem ok. 20 mikstur i bomb (`:11662` / `:12157`), więc każda dostaje recepturę przy dodaniu.
 
 ## Degradacja
 
