@@ -5,14 +5,26 @@
 // Every regular refill (meditation, bed, alchemy table, NG+) goes through here; quest rewards
 // and the Water Hag decoction set doses directly and stay vanilla.
 // Vanilla also calls it from OnItemAdded to initialize a newly acquired item;
-// that first call stays vanilla (full doses), every later call is ignored for consumables.
+// that first call stays vanilla (full doses) and teaches the item's recipe if none is known
+// (owned consumable = known recipe); every later call is ignored for consumables.
 @wrapMethod(CInventoryComponent)
 function SingletonItemRefillAmmo(id : SItemUniqueId, optional alchemyTableUsed : bool)
 {
-	if(HT_IsConsumableItem(id) && GetItemModifierInt(id, 'is_initialized', 0) != 0)
-		return;
+	var isNewConsumable : bool;
+
+	isNewConsumable = false;
+	if(HT_IsConsumableItem(id))
+	{
+		if(GetItemModifierInt(id, 'is_initialized', 0) != 0)
+			return;
+
+		isNewConsumable = true;
+	}
 
 	wrappedMethod(id, alchemyTableUsed);
+
+	if(isNewConsumable)
+		HT_LearnRecipeOfConsumable(GetItemName(id));
 }
 
 // Consumables never need a refill, so they must not trigger alcohol use
