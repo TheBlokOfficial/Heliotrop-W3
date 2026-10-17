@@ -30,6 +30,7 @@ Consumable = singleton **i** (bomba (`category == petard`) **lub** tag `Potion` 
 | Tutorial „uzupełnij alkoholem”: `SingletonItemRemoveAmmo` (`:3749`) dodaje fakt `tut_alch_refill` | | `@replaceMethod`: nie dla consumables |
 | Stół w Corvo Bianco: `ManageSingletonItemsBonus` (`:3832`) z `ApplyAlchemyTableBuff` (`quest_function.ws:7927`) | +1 ponad max | `@replaceMethod`: kopia vanilli z pominięciem consumables |
 | Wczytanie zapisu: `ApplyPatchFixes` (`playerWitcher.ws:738`, wołane przy `spawnData.restored`, `:365`) | poprawki zapisów | `@wrapMethod`: uczy receptur posiadanych consumables ([niżej](#posiadany-consumable-znana-receptura)) |
+| Starty dodatków: `StandaloneEp1_1` / `StandaloneEp2_1` (`playerWitcher.ws:11428` / `:11930`) | nowe receptury i zestaw mikstur | `@wrapMethod`: po vanilli uczy receptur posiadanych consumables |
 | Loot i zakup: `GiveItemTo` (`:745`) | posiadany singleton → odmowa „already cooked” | bez zmian ([powód](decisions.md#pozyskanie-poza-warzeniem-jak-w-vanilli)) |
 | Czy wolno warzyć: `W3AlchemyManager.CanCookRecipe` (`alchemyManager.ws:141`) | `EAE_CannotCookMore` dla posiadanych | `@replaceMethod`: posiadany consumable zablokowany tylko przy pełnej kieszeni |
 | Warzenie: `CookItem` (`alchemyManager.ws:208`) | nowy przedmiot max, posiadany bez zmian | `@wrapMethod`: po vanilli każdy egzemplarz poniżej limitu → `SingletonItemSetAmmo(max)` |
@@ -91,11 +92,11 @@ pomija przedmiot, gdy znana jest którakolwiek receptura, która go warzy. Woła
 - `SingletonItemRefillAmmo`, gałąź inicjalizacji — każde dodanie do ekwipunku gracza (quest, łup, zakup,
   start): `HT_LearnRecipeOfConsumable(nazwa)`;
 - `ApplyPatchFixes` — każde wczytanie zapisu: `HT_LearnRecipesOfOwnedConsumables()` (cały ekwipunek;
-  naprawa zapisów sprzed reguły).
-
-Samodzielne starty dodatków (`StandaloneEp1_1` HoS / `StandaloneEp2_1` B&W) nie wymagają osobnego
-zaczepienia: czyszczą receptury (`RemoveAllAlchemyRecipes`, `playerWitcher.ws:11595` / `:12090`) przed
-dodaniem ok. 20 mikstur i bomb (`:11662` / `:12157`), więc każda dostaje recepturę przy dodaniu.
+  naprawa zapisów sprzed reguły);
+- samodzielne starty dodatków (`StandaloneEp1_1` HoS / `StandaloneEp2_1` B&W, `@wrapMethod`) — po vanilli
+  `HT_LearnRecipesOfOwnedConsumables()`. Vanilla czyści receptury (`RemoveAllAlchemyRecipes`,
+  `playerWitcher.ws:11595` / `:12090`) przed dodaniem ok. 20 mikstur i bomb (`:11662` / `:12157`), ale samo
+  uczenie przy dodaniu nie dało w grze receptur zestawu (przyczyna nieustalona).
 
 ## Degradacja
 

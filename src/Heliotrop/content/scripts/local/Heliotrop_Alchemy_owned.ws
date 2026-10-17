@@ -5,9 +5,8 @@
 // The mod never refills consumables, so a consumable without a known recipe would be one-shot.
 // Rule: an owned consumable always has a recipe. A missing recipe is added silently
 // (idempotent; nothing is stored by the mod). Sources: quest rewards, loot, shops, starting
-// kits (SingletonItemRefillAmmo, first call), and every save load (ApplyPatchFixes).
-// The HoS / B&W standalone starts need nothing extra: they wipe the recipes before
-// handing out the potions and bombs.
+// kits (SingletonItemRefillAmmo, first call), the HoS / B&W standalone starts, and every save
+// load (ApplyPatchFixes).
 
 // Teaches the recipe of every listed consumable that has no known recipe.
 function HT_LearnRecipesOfConsumables(owned : array<name>)
@@ -84,6 +83,23 @@ function HT_LearnRecipesOfOwnedConsumables()
 	}
 
 	HT_LearnRecipesOfConsumables(owned);
+}
+
+// The standalone starts (HoS / B&W) wipe the recipes and hand out a kit of higher-level
+// potions and bombs; learning on acquisition alone leaves the kit without recipes in game,
+// so the whole inventory is passed after vanilla.
+@wrapMethod(W3PlayerWitcher)
+function StandaloneEp1_1()
+{
+	wrappedMethod();
+	HT_LearnRecipesOfOwnedConsumables();
+}
+
+@wrapMethod(W3PlayerWitcher)
+function StandaloneEp2_1()
+{
+	wrappedMethod();
+	HT_LearnRecipesOfOwnedConsumables();
 }
 
 // Every save load: repairs saves made before the mod or before this rule.
