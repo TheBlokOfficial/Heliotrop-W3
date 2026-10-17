@@ -6,8 +6,8 @@ Jak moduł działa, na czym opiera się w vanilli, dane receptur i narzędzia. Z
 
 Skrypty (`src/Heliotrop/content/scripts/local/`): `Heliotrop_Alchemy_common.ws` (klasyfikacja, tekst przy
 pełnej kieszeni), `_inventory.ws` (blokada odnawiania, alkohol i powiadomienia, stół w Corvo Bianco),
-`_brewing.ws` (menedżer i menu alchemii), `_recipes.ws` (wybór receptury), `_owned.ws` (receptury posiadanych consumables),
-`_recipes_table.ws` (generowany z tabeli receptur, nie edytować ręcznie).
+`_brewing.ws` (menedżer i menu alchemii), `_recipes.ws` (wybór receptury), `_owned.ws` (receptury
+posiadanych consumables), `_recipes_table.ws` (generowany z tabeli receptur, nie edytować ręcznie).
 
 ## Klasyfikacja — `HT_IsConsumableItemName`
 
@@ -83,7 +83,7 @@ W3 nie ma zamienników składników: `CanCookRecipe` sprawdza po nazwie.
 ## Posiadany consumable = znana receptura
 
 Dawki daje tylko warzenie, więc consumable bez receptury byłby jednorazowy. Reguła: posiadany consumable
-nie ma luki w recepturach; brakującą dodaje się po cichu (`AddAlchemyRecipe(r, true, true)`,
+ma znaną recepturę; brakującą dodaje się po cichu (`AddAlchemyRecipe(r, true, true)`,
 `playerWitcher.ws:4851`, idempotentne, bez komunikatu; liczy się do statystyk osiągnięć). Nic w save'ie.
 Mapowanie receptura → `cookedItem_name` z `alchemy_recipes` jest w `HT_LearnRecipesOfConsumables(nazwy)`;
 pomija przedmiot, gdy znana jest którakolwiek receptura, która go warzy. Wołają ją:
