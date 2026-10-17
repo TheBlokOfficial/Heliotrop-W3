@@ -45,6 +45,8 @@ Posiadanie daje recepturę, starty i stół:
   z recepturą powielania.
 - [ ] Nowa gra: po otrzymaniu Puszczyka w prologu jest na liście alchemii.
 - [ ] Dodanie receptury z posiadania nie pokazuje komunikatu „Nowa receptura”.
+- [ ] Kupiony u kupca albo wyjęty ze skrzyni consumable bez znanej receptury → od razu na liście alchemii
+  (ryzyko: znacznik `is_initialized` przechodzi z przedmiotem i receptura dochodzi dopiero po wczytaniu).
 - [ ] Nowa gra HoS: menu alchemii pokazuje receptury startowych przedmiotów (także poz. 1 i wywary), da się
   je uwarzyć ponownie.
 - [ ] Corvo Bianco, stół włączony, medytacja: questowa mikstura lub bomba dostaje +1 ponad max, consumable nie.

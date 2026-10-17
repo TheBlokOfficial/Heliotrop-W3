@@ -57,7 +57,8 @@ niższy poziom; starty dodatków dają poz. 2 z recepturą poz. 1). Odrzucone: z
 Odrzucone: medytacja warzy z zapasu składników — ciche zabieranie składników jest niejawne i myli.
 
 ### Pozyskanie poza warzeniem jak w vanilli
-Nowy przedmiot z lootu, zakupu, questu czy startu dostaje max, posiadany jest odrzucany („already cooked”).
+Nowy przedmiot z lootu, zakupu, questu czy startu dostaje max; posiadany z lootu i zakupu jest odrzucany
+(„already cooked”), z questu — napełniany do max (`AddItemQuest`, `quest_function.ws:2012-2016`).
 Powód: gotowych mikstur w świecie i tak prawie nie ma (poz. 2/3 wcale). Odrzucone: z lootu 1 dawka, posiadany +1.
 
 ### Blokada warzenia w walce
