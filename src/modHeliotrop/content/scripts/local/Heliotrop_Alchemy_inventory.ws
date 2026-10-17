@@ -1,5 +1,5 @@
 /***********************************************************************/
-/** 	ConsumableAlchemy - inventory (doses, refills)
+/** 	Heliotrop / Alchemy - inventory (doses, refills)
 /***********************************************************************/
 
 // Every regular refill (meditation, bed, alchemy table, NG+) goes through here; quest rewards
@@ -9,7 +9,7 @@
 @wrapMethod(CInventoryComponent)
 function SingletonItemRefillAmmo(id : SItemUniqueId, optional alchemyTableUsed : bool)
 {
-	if(CA_IsConsumableItem(id) && GetItemModifierInt(id, 'is_initialized', 0) != 0)
+	if(HT_IsConsumableItem(id) && GetItemModifierInt(id, 'is_initialized', 0) != 0)
 		return;
 
 	wrappedMethod(id, alchemyTableUsed);
@@ -38,7 +38,7 @@ function HasNotFilledSingletonItem( optional alchemyTableUsed : bool ) : bool
 	singletonItems = GetSingletonItems();
 	for(i=0; i<singletonItems.Size(); i+=1)
 	{
-		if( CA_IsConsumableItem( singletonItems[i] ) )
+		if( HT_IsConsumableItem( singletonItems[i] ) )
 			continue;
 
 		if( hasLab && !IsItemMutagenPotion( singletonItems[i] ) )
@@ -73,7 +73,7 @@ function SingletonItemRemoveAmmo(itemID : SItemUniqueId, optional quantity : int
 	ammo = Max(0, ammo - quantity);
 	SetItemModifierInt(itemID, 'ammo_current', ammo);
 
-	if(ammo == 0 && !CA_IsConsumableItem(itemID) && ShouldProcessTutorial('TutorialAlchemyRefill') && FactsQuerySum("q001_nightmare_ended") > 0)
+	if(ammo == 0 && !HT_IsConsumableItem(itemID) && ShouldProcessTutorial('TutorialAlchemyRefill') && FactsQuerySum("q001_nightmare_ended") > 0)
 	{
 		FactsAdd('tut_alch_refill', 1);
 	}
@@ -94,7 +94,7 @@ function ManageSingletonItemsBonus()
 
 	for( l_i = 0 ; l_i < l_items.Size() ; l_i += 1 )
 	{
-		if( CA_IsConsumableItem( l_items[ l_i ] ) )
+		if( HT_IsConsumableItem( l_items[ l_i ] ) )
 			continue;
 
 		if( IsItemPotion( l_items[ l_i ] ) || IsItemBomb( l_items[ l_i ] ) )

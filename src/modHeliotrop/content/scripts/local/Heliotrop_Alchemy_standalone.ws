@@ -1,11 +1,11 @@
 /***********************************************************************/
-/** 	ConsumableAlchemy - standalone starts (HoS / B&W)
+/** 	Heliotrop / Alchemy - standalone starts (HoS / B&W)
 /***********************************************************************/
 
 // The standalone starts wipe the recipes but hand out about twenty consumables. Without a recipe
 // they would be one-shot, because the mod never refills them. Every owned consumable without
 // a known recipe gets its recipe (silently, idempotent; nothing is stored by the mod).
-function CA_LearnRecipesOfOwnedConsumables()
+function HT_LearnRecipesOfOwnedConsumables()
 {
 	var dm : CDefinitionsManagerAccessor;
 	var main : SCustomNode;
@@ -22,7 +22,7 @@ function CA_LearnRecipesOfOwnedConsumables()
 	for(i=0; i<items.Size(); i+=1)
 	{
 		cookedName = thePlayer.inv.GetItemName(items[i]);
-		if(CA_IsConsumableItemName(cookedName) && !owned.Contains(cookedName))
+		if(HT_IsConsumableItemName(cookedName) && !owned.Contains(cookedName))
 			owned.PushBack(cookedName);
 	}
 
@@ -64,14 +64,14 @@ function CA_LearnRecipesOfOwnedConsumables()
 function StandaloneEp1_1()
 {
 	wrappedMethod();
-	CA_LearnRecipesOfOwnedConsumables();
+	HT_LearnRecipesOfOwnedConsumables();
 }
 
 @wrapMethod(W3PlayerWitcher)
 function StandaloneEp2_1()
 {
 	wrappedMethod();
-	CA_LearnRecipesOfOwnedConsumables();
+	HT_LearnRecipesOfOwnedConsumables();
 }
 
 // Saves made after a standalone start before the mod was installed.
@@ -81,5 +81,5 @@ function ApplyPatchFixes()
 	wrappedMethod();
 
 	if(FactsQuerySum("standalone_ep1") > 0 || FactsQuerySum("standalone_ep2") > 0)
-		CA_LearnRecipesOfOwnedConsumables();
+		HT_LearnRecipesOfOwnedConsumables();
 }
