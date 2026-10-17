@@ -1,5 +1,5 @@
 import re, glob, os, collections, json
-base = os.path.join(os.path.dirname(__file__), 'x')
+base = os.path.join(os.path.dirname(__file__), '..', 'gamedata', 'x')
 files = glob.glob(os.path.join(base, '**', '*.xml'), recursive=True)
 
 items = {}

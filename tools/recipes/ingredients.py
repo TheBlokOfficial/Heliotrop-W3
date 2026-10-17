@@ -3,7 +3,8 @@
 Effort is computed only by the rules below (no per-ingredient overrides); the thresholds are echoed into _meta.
 Output: ingredient_catalog.json (deterministic: sorted keys, indent=1, utf-8).
 """
-import json, os, collections
+import json, os, sys, collections
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'gamedata'))
 import loot
 
 HERE = os.path.dirname(os.path.abspath(__file__))
