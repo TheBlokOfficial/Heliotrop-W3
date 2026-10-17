@@ -4,7 +4,7 @@ Jak moduł działa, na czym opiera się w vanilli, dane receptur i narzędzia. Z
 [README.md](../README.md). Powody: [decisions.md](decisions.md#alchemia). Adresy vanilli to nazwa funkcji plus
 `plik:linia` w skryptach instalacji 5.0.0.1044392. „Poz.” w tym dokumencie = poziom mikstury.
 
-Skrypty (`src/modHeliotrop/content/scripts/local/`): `Heliotrop_Alchemy_common.ws` (klasyfikacja, tekst przy
+Skrypty (`src/Heliotrop/content/scripts/local/`): `Heliotrop_Alchemy_common.ws` (klasyfikacja, tekst przy
 pełnej kieszeni), `_inventory.ws` (blokada odnawiania, alkohol i powiadomienia, stół w Corvo Bianco),
 `_brewing.ws` (menedżer i menu alchemii), `_recipes.ws` (wybór receptury), `_standalone.ws` (starty dodatków),
 `_recipes_table.ws` (generowany z tabeli receptur, nie edytować ręcznie).

@@ -5,9 +5,10 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+# The game loads only folders in mods\ whose name starts with "mod".
 $modName = "modHeliotrop"
 $legacyName = "modConsumableAlchemy"
-$source  = Join-Path $PSScriptRoot "src\$modName"
+$source  = Join-Path $PSScriptRoot "src\Heliotrop"
 $modsDir = Join-Path $GameDir "mods"
 $target  = Join-Path $modsDir $modName
 

@@ -72,7 +72,8 @@ M1 Alchemia:
   aktualność wygenerowanej tabeli receptur, błędy reguł receptur, lint `.ws` (pułapki 1 i 2), brak danych gry
   w gicie, brak starej kopii moda w folderze gry.
 - **Wdrożenie:** `powershell -ExecutionPolicy Bypass -File deploy.ps1 [-GameDir <ścieżka>]` (albo
-  `deploy.bat`) → `<gra>\mods\modHeliotrop`; usuwa też folder moda sprzed zmiany nazwy (dwie kopie = podwójne
+  `deploy.bat`): `src/Heliotrop` → `<gra>\mods\modHeliotrop` (gra wczytuje z `mods\` tylko foldery
+  zaczynające się od `mod`); usuwa też folder moda sprzed zmiany nazwy (dwie kopie = podwójne
   `@wrapMethod`, gra się nie skompiluje).
 - **Dane gry:** XML-e wyciągane z bundli przez `tools/gamedata/bundle.py` do `tools/gamedata/x/`. Danych gry
   nie commituj (`tools/gamedata/x/`, `tools/recipes/data.json`).
@@ -82,7 +83,7 @@ M1 Alchemia:
 ## Struktura
 
 ```text
-src/modHeliotrop/content/scripts/local/  skrypty: Heliotrop_<Moduł>_<obszar>.ws (spis: dokument modułu)
+src/Heliotrop/content/scripts/local/     skrypty: Heliotrop_<Moduł>_<obszar>.ws (spis: dokument modułu)
 tools/gamedata/                          wspólne dane gry: czytnik bundli, tabele lootu, x/ (gitignorowany)
 tools/recipes/                           M1: tabela receptur → generator .ws (docs/alchemy.md)
 tools/check.ps1                          bramka przed grą

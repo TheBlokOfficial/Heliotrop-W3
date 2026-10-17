@@ -12,7 +12,7 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE = os.path.join(HERE, 'recipes_table.json')
-OUT = os.path.join(HERE, '..', '..', 'src', 'modHeliotrop', 'content', 'scripts', 'local',
+OUT = os.path.join(HERE, '..', '..', 'src', 'Heliotrop', 'content', 'scripts', 'local',
                    'Heliotrop_Alchemy_recipes_table.ws')
 KINDS = ('potion', 'bomb', 'decoction')
 FIELDS = ('item', 'family', 'level', 'kind', 'full', 'copy', 'note')
