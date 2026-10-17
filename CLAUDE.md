@@ -18,6 +18,11 @@ kompilatora): @README.md. Stan prac i następny krok: [docs/roadmap.md](docs/roa
   Przed zleceniem commit: worktree powstaje z bieżącego HEAD (`worktree.baseRef` w `.claude/settings.json`),
   agent sam nadaje gałęzi nazwę ze zlecenia. Opus (`model: "opus"`) tylko do zadania bez gotowego
   projektu albo szukania nieznanej przyczyny. Niezależne obszary — równolegle.
+- **Audytor** (Agent `audytor`, deklaracja w `.claude/agents/audytor.md`: opus, w tle, tylko odczyt) szuka
+  w skryptach dróg, którymi gra łamie zasady moda, i niesprawdzonych założeń w dokumentach; kończy, gdy każdy
+  punkt jego listy ma werdykt. Tryb pełny — raz na moduł; tryb diff — każda zmiana kodu moda przed testem
+  w grze. Zlecenie: moduł albo gałąź z hashami, ścieżka raportu. Dziury pewne idą do poprawki, „do
+  sprawdzenia w grze” — do checklisty w `docs/testing.md`.
 - **Research** (kod vanilli, dane z bundli) zlecasz tak samo, z poleceniem zapisu wyników do pliku
   w trakcie pracy — przerwany agent nie może zabrać wyników ze sobą. Wniosek trafia do właściwego
   dokumentu, zanim sesja się skończy.
