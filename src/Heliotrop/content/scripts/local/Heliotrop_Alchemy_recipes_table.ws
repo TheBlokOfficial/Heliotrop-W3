@@ -875,8 +875,7 @@ function HT_TableRecipe_Tawny_Owl_1(isCopy : bool, out ingredients : array<SItem
 	if(isCopy)
 	{
 		HT_AddTableIngredient(ingredients, 'Dwarven spirit', 1);
-		HT_AddTableIngredient(ingredients, 'Verbena', 1);
-		HT_AddTableIngredient(ingredients, 'Arachas venom', 1);
+		HT_AddTableIngredient(ingredients, 'Verbena', 2);
 	}
 	else
 	{

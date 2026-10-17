@@ -257,8 +257,8 @@
     "level": 1,
     "kind": "potion",
     "full": [["Dwarven spirit", 1], ["Verbena", 2], ["Arachas venom", 1]],
-    "copy": [["Dwarven spirit", 1], ["Verbena", 1], ["Arachas venom", 1]],
-    "note": "Sygnatura: Verbena; Arachas venom to pospolita część wysiłku 3."
+    "copy": [["Dwarven spirit", 1], ["Verbena", 2]],
+    "note": "Sygnatura: Verbena; bez Arachas venom — Puszczyk przychodzi w prologu, a krabopająków nie ma w Białym Sadzie; wszystko do kupienia u zielarki w Białym Sadzie."
   },
   "Recipe for Tawny Owl 2": {
     "item": "Tawny Owl 2",
