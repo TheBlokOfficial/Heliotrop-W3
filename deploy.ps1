@@ -5,7 +5,8 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$modName = "modConsumableAlchemy"
+$modName = "modHeliotrop"
+$legacyName = "modConsumableAlchemy"
 $source  = Join-Path $PSScriptRoot "src\$modName"
 $modsDir = Join-Path $GameDir "mods"
 $target  = Join-Path $modsDir $modName
@@ -15,6 +16,13 @@ if (-not (Test-Path (Join-Path $GameDir "bin\x64_dx12\witcher3.exe")) -and -not 
 }
 
 New-Item -ItemType Directory -Force -Path $modsDir | Out-Null
+
+# Two copies of the mod = doubled @wrapMethod, the game will not compile the scripts.
+$legacy = Join-Path $modsDir $legacyName
+if (Test-Path $legacy) {
+    Write-Host "Removing old mod folder: $legacy"
+    Remove-Item -Recurse -Force $legacy
+}
 if (Test-Path $target) { Remove-Item -Recurse -Force $target }
 Copy-Item -Recurse $source $target
 
