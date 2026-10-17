@@ -15,7 +15,7 @@ Consumable = singleton **i** (bomba (`category == petard`) **lub** tag `Potion` 
 `Mutagen`), z wyłączeniem: `Snow Ball`, `Tutorial Bomb`, `Village drink`, `Pops Antidote`, `ReinaldsPhiltre`
 ([przedmioty specjalne](decisions.md#przedmioty-specjalne-poza-systemem)), tag `Quest`, tag `NoAdditionalAmmo`
 (bomby z farbą `q703_paint_bomb_*`), `TAG_INFINITE_AMMO`. `HT_IsConsumableItem(id)` (`@addMethod` na
-`CInventoryComponent`) dodatkowo wymaga inwentarza gracza. W systemie są też `Killer Whale 1` i feromony
+`CInventoryComponent`) dodatkowo wymaga inwentarza wiedźmina (`W3PlayerWitcher`, nie `thePlayer` — [niżej](#posiadany-consumable-znana-receptura)). W systemie są też `Killer Whale 1` i feromony
 (zwykłe receptury z lootu i sklepów). Limit jest [vanillowy](decisions.md#limit-jak-w-vanilli).
 
 ## Punkty zaczepienia
@@ -30,7 +30,6 @@ Consumable = singleton **i** (bomba (`category == petard`) **lub** tag `Potion` 
 | Tutorial „uzupełnij alkoholem”: `SingletonItemRemoveAmmo` (`:3749`) dodaje fakt `tut_alch_refill` | | `@replaceMethod`: nie dla consumables |
 | Stół w Corvo Bianco: `ManageSingletonItemsBonus` (`:3832`) z `ApplyAlchemyTableBuff` (`quest_function.ws:7927`) | +1 ponad max | `@replaceMethod`: kopia vanilli z pominięciem consumables |
 | Wczytanie zapisu: `ApplyPatchFixes` (`playerWitcher.ws:738`, wołane przy `spawnData.restored`, `:365`) | poprawki zapisów | `@wrapMethod`: uczy receptur posiadanych consumables ([niżej](#posiadany-consumable-znana-receptura)) |
-| Starty dodatków: `StandaloneEp1_1` / `StandaloneEp2_1` (`playerWitcher.ws:11428` / `:11930`) | nowe receptury i zestaw mikstur | `@wrapMethod`: po vanilli uczy receptur posiadanych consumables |
 | Loot i zakup: `GiveItemTo` (`:745`) | posiadany singleton → odmowa „already cooked” | bez zmian ([powód](decisions.md#pozyskanie-poza-warzeniem-jak-w-vanilli)) |
 | Czy wolno warzyć: `W3AlchemyManager.CanCookRecipe` (`alchemyManager.ws:141`) | `EAE_CannotCookMore` dla posiadanych | `@replaceMethod`: posiadany consumable zablokowany tylko przy pełnej kieszeni |
 | Warzenie: `CookItem` (`alchemyManager.ws:208`) | nowy przedmiot max, posiadany bez zmian | `@wrapMethod`: po vanilli każdy egzemplarz poniżej limitu → `SingletonItemSetAmmo(max)` |
@@ -87,16 +86,18 @@ W3 nie ma zamienników składników: `CanCookRecipe` sprawdza po nazwie.
 Dawki daje tylko warzenie, więc consumable bez receptury byłby jednorazowy. Reguła: posiadany consumable
 ma znaną recepturę; brakującą dodaje się po cichu (`AddAlchemyRecipe(r, true, true)`,
 `playerWitcher.ws:4851`, idempotentne, bez komunikatu; liczy się do statystyk osiągnięć). Nic w save'ie.
-Mapowanie receptura → `cookedItem_name` z `alchemy_recipes` jest w `HT_LearnRecipesOfConsumables(nazwy)`;
-pomija przedmiot, gdy znana jest którakolwiek receptura, która go warzy. Wołają ją:
+Mapowanie receptura → `cookedItem_name` z `alchemy_recipes` jest w `HT_LearnRecipesOfConsumables(wiedźmin,
+nazwy)`; pomija przedmiot, gdy znana jest którakolwiek receptura, która go warzy. Wołają ją:
 - `SingletonItemRefillAmmo`, gałąź inicjalizacji — każde dodanie do ekwipunku gracza (quest, łup, zakup,
-  start): `HT_LearnRecipeOfConsumable(nazwa)`;
-- `ApplyPatchFixes` — każde wczytanie zapisu: `HT_LearnRecipesOfOwnedConsumables()` (cały ekwipunek;
-  naprawa zapisów sprzed reguły);
-- samodzielne starty dodatków (`StandaloneEp1_1` HoS / `StandaloneEp2_1` B&W, `@wrapMethod`) — po vanilli
-  `HT_LearnRecipesOfOwnedConsumables()`. Vanilla czyści receptury (`RemoveAllAlchemyRecipes`,
-  `playerWitcher.ws:11595` / `:12090`) przed dodaniem ok. 20 mikstur i bomb (`:11662` / `:12157`), ale samo
-  uczenie przy dodaniu nie dało w grze receptur zestawu (przyczyna nieustalona).
+  start): `HT_LearnRecipeOfConsumable(wiedźmin, nazwa)`. Obejmuje samodzielne starty dodatków
+  (`StandaloneEp1_1` / `StandaloneEp2_1`): vanilla czyści receptury (`playerWitcher.ws:11595` / `:12090`)
+  przed dodaniem zestawu (`:11662` / `:12157`);
+- `ApplyPatchFixes` — każde wczytanie zapisu: `HT_LearnRecipesOfOwnedConsumables(this)` (cały ekwipunek;
+  naprawa zapisów sprzed reguły).
+
+Wiedźmina podaje się jawnie (`this`, `(W3PlayerWitcher)GetEntity()`), a nie przez `thePlayer` /
+`GetWitcherPlayer()`: start dodatku i wczytanie zapisu działają, zanim gra ustawi `thePlayer` (sprawdzone
+w grze: globalny gracz pusty w `ApplyPatchFixes` i przy dodawaniu zestawu startowego).
 
 ## Degradacja
 

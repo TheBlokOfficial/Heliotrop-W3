@@ -62,7 +62,8 @@ function HT_IsFullStock(itemName : name) : bool
 @addMethod(CInventoryComponent)
 function HT_IsConsumableItem(itemID : SItemUniqueId) : bool
 {
-	if(GetEntity() != thePlayer)
+	// The entity itself, not thePlayer: starting kits and save loads run before thePlayer is set.
+	if(!((W3PlayerWitcher)GetEntity()))
 		return false;
 
 	return HT_IsConsumableItemName(GetItemName(itemID));

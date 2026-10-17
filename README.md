@@ -112,5 +112,7 @@ deploy.bat / deploy.ps1                  instalacja do folderu gry
 2. Zmienne deklaruje się na początku funkcji — deklaracja po instrukcji to błąd kompilacji.
 3. Kompilator vanilli nie mieści dużych funkcji (vanilla obchodzi to `HACK_NO_MEMORY_TO_COMPILE_*`) — stąd
    generator tnie tabelę receptur na jedną małą funkcję na recepturę.
+4. Metody tablicy (`Size()` itd.) tylko na zmiennej — `F().Size()` na tablicy zwróconej z funkcji daje „Only
+   arrays coming from variables can be modified”.
 
 Pułapki mechaniki vanilli: dokument modułu. Pułapki testowe: [docs/testing.md](docs/testing.md#pułapki-testowe).

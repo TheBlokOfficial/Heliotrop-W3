@@ -24,7 +24,7 @@ function SingletonItemRefillAmmo(id : SItemUniqueId, optional alchemyTableUsed :
 	wrappedMethod(id, alchemyTableUsed);
 
 	if(isNewConsumable)
-		HT_LearnRecipeOfConsumable(GetItemName(id));
+		HT_LearnRecipeOfConsumable((W3PlayerWitcher)GetEntity(), GetItemName(id));
 }
 
 // Consumables never need a refill, so they must not trigger alcohol use
