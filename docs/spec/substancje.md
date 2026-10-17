@@ -10,14 +10,15 @@ do [alchemy.md](../alchemy.md), powody do [decisions.md](../decisions.md).
 - **Receptura** = alkohol + zioła z nazwy + substancje w ilościach. Lista się nie zmienia: nie ma
   odblokowania ani powielenia.
 - **Substancje** — dziewięć z W1: `Aether`, `Albedo`, `Hydragenum`, `Nigredo`, `Quebrith`, `Rebis`, `Rubedo`,
-  `Vermilion`, `Vitriol`. Docelowo to kategorie składników, nie przedmioty w ekwipunku; w W3 istnieją jako
-  przedmioty vanilli (definicja daje nazwę i ikonę kategorii).
+  `Vermilion`, `Vitriol`. To kategorie składników, nie przedmioty w ekwipunku: definicja przedmiotu vanilli
+  zostaje tylko jako nazwa i ikona kategorii. Egzemplarze w świecie (sklepy, skrzynie, receptury substancji)
+  usuwamy w danych gry ([nadpisania XML](../roadmap.md)); do tego czasu i w starych zapisach są źródłem.
 - **Części potworów i mutageny** nie występują w recepturach z nazwy; są źródłami substancji. Dane moda:
   tabela „źródło → substancja, ilość”; nowy potwór to jeden wiersz, nie receptura przerabiania.
 - **Zioła** zostają w recepturach z nazwy (np. jaskółcze ziele w Jaskółce).
 - **Alkohol** to kategoria jak substancja: pasuje każdy, gracz wybiera, który zużyć (W1).
-- **Gracz wybiera źródło** każdej kategorii w panelu receptury; slot pokazuje wybrany przedmiot, więc warzenie
-  zabiera dokładnie to, co widać. Wymaga przeróbki panelu we Flashu ([projekt panelu](#projekt-panelu)).
+- **Gracz wybiera źródło** każdej kategorii w slocie receptury; slot pokazuje wybrany przedmiot, więc warzenie
+  zabiera dokładnie to, co widać ([projekt panelu](#projekt-panelu)).
 - Dostępność, pobranie i liczniki menu ustawia skrypt (`FillItemInformation`, `alchemyMenu.ws:618-627`);
   silnik liczy przedmioty po nazwie.
 - Etap zastąpi rozstrzygnięcia: odblokowanie i powielenie, alkohol tylko jako składnik (stały alkohol),
@@ -36,14 +37,27 @@ do [alchemy.md](../alchemy.md), powody do [decisions.md](../decisions.md).
   i Białej Mewy (`def_item_alchemy_recipes_substances.xml`); receptury są w sklepach i skrzyniach.
 - Panel receptury (screeny autora): rząd slotów „Wymagane składniki” z licznikiem „masz/potrzeba”; brak
   składnika = czerwone tło i czerwony licznik; slot zaznacza się kliknięciem; najechanie daje poświatę
-  i tooltip (nazwa, „Składnik alchemiczny”). Pod rzędem slotów jest pusta przestrzeń do przycisku „Wykonaj”.
+  i tooltip (nazwa, „Składnik alchemiczny”).
+- Kliknięcie slotu składnika wywołuje w skrypcie `OnBuyIngredient(item)` (`alchemyMenu.ws:208`); vanilla
+  kupuje nim brakujący składnik u alchemika i nic nie robi bez kupca.
 
 ## Projekt panelu
 
+Wzór: [mod Nexus 8081](https://www.nexusmods.com/witcher3/mods/8081) (screeny u autora) — przełączanie
+składnika w slocie („Select Ingredient” / „Change Ingredient” na pasku podpowiedzi), kategoria w tooltipie
+(„Alchemy ingredient – Mutagen”), substancje w oknie łupu („Modest Source of Vitriol, Rubedo”, nazwy
+w kolorach substancji). Nie bierzemy z niego: substancji jako przedmiotów i kategorii „Substance
+Distillation” (przerabianie), wymogu ogniska.
+
 - Slot kategorii pokazuje wybrany przedmiot (ikona, „masz/potrzeba”); slot zioła — bez zmian.
-- Kliknięcie slotu kategorii rozwija pod rzędem slotów pasek posiadanych źródeł tej kategorii; wybór
-  podmienia przedmiot w slocie. Na padzie to samo przyciskiem akcji na zaznaczonym slocie.
-- Brak jakiegokolwiek źródła: slot pokazuje ikonę kategorii z czerwonym tłem i „0/N”, jak brakujące zioło.
+- Przełączanie: przycisk na zaznaczonym slocie kategorii zmienia źródło na następne posiadane; podpowiedź
+  na pasku przycisków. Rozwijany pasek źródeł — dopiero gdy przełączanie okaże się uciążliwe.
+- Jedno źródło na slot: ilość kategorii pochodzi z jednego przedmiotu, bez mieszania.
+- Domyślne źródło: to, którego gracz ma najwięcej; mutagen nigdy, jeśli jest inne źródło.
+- Kategoria widoczna w drugiej linii tooltipa slotu i składnika w ekwipunku („Składnik alchemiczny –
+  Witriol”) oraz w oknie łupu; kolory substancji tylko, jeśli wyglądają jak część gry (G1).
+- Brak jakiegokolwiek źródła: slot pokazuje ikonę kategorii z czerwonym tłem i „0/N”, jak brakujące zioło;
+  tooltip nie wymienia źródeł — gracz poznaje je z opisów składników (lista „widzianych” wymagałaby zapisu, G2).
 - Odrzucone: popup wyboru przedmiotu vanilli (`ItemSelectionPopup.ws`) — inny wygląd, interfejs ze świata gry;
   kilka wierszy tej samej mikstury na liście — liczba wierszy rośnie z liczbą źródeł; ikona SVG „dowolny
   alkohol” — alkohol też wybiera się ze źródeł.
@@ -52,14 +66,14 @@ do [alchemy.md](../alchemy.md), powody do [decisions.md](../decisions.md).
 
 ## Pytania otwarte
 
-- **Flash:** czy panel alchemii da się przerobić (narzędzie, format `.redswf`, wdrożenie, gamepad).
-- **Gdzie widać kategorię:** slotu (np. tooltip „Witriol” zamiast „Składnik alchemiczny”) i składnika
-  (linia w tooltipie w ekwipunku); czy potrzebny znak kategorii na slocie (grafika).
-- **Domyślne źródło** w slocie przy otwarciu receptury; czy rzadkie (mutageny) mogą być domyślne.
-- **Ilość:** ile jednostek kategorii daje jedno źródło; czy slot może łączyć kilka źródeł.
-- **Ikona kategorii** przy braku źródeł: ikona przedmiotu substancji vanilli; dla alkoholu do ustalenia.
-- **Przedmioty substancji w świecie** (sklepy, skrzynie, receptury substancji, stare zapisy): usunąć czy
-  liczyć jako źródło.
+- **Przełączanie bez Flasha:** czy `OnBuyIngredient` przychodzi też bez kupca i z pada; czy odświeżenie slotów
+  ze skryptu podmienia ikonę i licznik; jak dodać podpowiedź na pasku przycisków. Inaczej — przeróbka Flasha.
+- **Okno łupu:** czy da się dopisać linię substancji ze skryptu.
+- **Poziom ze stężenia** (jak we wzorze): jedna receptura na miksturę, poziom zależy od stężenia substancji
+  i jakości alkoholu. Research: co traci vanillowe zdobywanie receptur poziomów 2 i 3; wpływ na
+  [poziomy mikstur](../decisions.md#poziomy-mikstur-jak-w-vanilli). Od tego zależy też, ile jednostek daje
+  jedno źródło.
+- **Ikona pustego slotu alkoholu.**
 - **Alkohole w kategorii:** które się liczą (vanilla w medytacji: tag `StrongAlcohol`).
 - **Wywary:** receptura z samych substancji czy z mutagenem gatunku z nazwy.
 - **Przypisanie substancji** do źródeł (108); punkt wyjścia: tabele W1, także rola Albedo, Nigredo, Rubedo.

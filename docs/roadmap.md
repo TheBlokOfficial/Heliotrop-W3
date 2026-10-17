@@ -23,9 +23,9 @@ akceptacji i źródła: [spec](spec/heliotrop-spec.md). Rozstrzygnięcia: [decis
   i tabela do decyzji autora.
 - [ ] **4. Research M3** — niewiadome ze specu (sekcja 5): poziom NPC a statystyki, XP za zabójstwo i zadanie,
   krzywa XP, wyjątki, loot a poziom, poziom w UI, różnice między typami potworów. Wynik: `docs/levels.md`.
-- [ ] **5. Research substancji** ([spec](spec/substancje.md#pytania-otwarte)): czy panel alchemii da
-  się przerobić we Flashu (narzędzie, wdrożenie, gamepad), tabele substancji z W1, szkic tabeli
-  „źródło → substancja” i kilku receptur. Wynik: odpowiedzi w specu i pytania do autora.
+- [ ] **5. Research substancji** ([spec](spec/substancje.md#pytania-otwarte)): przełączanie źródła
+  w slocie bez Flasha (test z logiem w grze), linia substancji w oknie łupu, poziom mikstury ze stężenia,
+  tabele substancji z W1, szkic tabeli „źródło → substancja” i kilku receptur. Wynik: odpowiedzi w specu i pytania do autora.
 - [ ] **M1 w praktyce** (przy okazji grania): autor odhacza checklistę M1. Ocena receptur powielania
   odpada — zastąpi je [model substancji](spec/substancje.md).
 
