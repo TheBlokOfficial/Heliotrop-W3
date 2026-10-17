@@ -6,7 +6,8 @@ akceptacji i źródła: [spec](spec/heliotrop-spec.md). Rozstrzygnięcia: [decis
 ## Stan
 
 - **M1 Alchemia** — działa w grze ([alchemy.md](alchemy.md)). Tabela receptur czeka na ocenę autora w zwykłej
-  grze; część checklisty niesprawdzona ([testing.md](testing.md#m1--niesprawdzone-punkty)).
+  grze; część checklisty niesprawdzona ([testing.md](testing.md#m1--niesprawdzone-punkty)). Następny model:
+  substancje zamiast konkretnych części potworów ([spec](spec/substancje.md)).
 - **M2 Ekonomia, M3 Poziomy** — tylko koncepcja w specu.
 
 ## Następne kroki
@@ -22,16 +23,19 @@ akceptacji i źródła: [spec](spec/heliotrop-spec.md). Rozstrzygnięcia: [decis
   i tabela do decyzji autora.
 - [ ] **4. Research M3** — niewiadome ze specu (sekcja 5): poziom NPC a statystyki, XP za zabójstwo i zadanie,
   krzywa XP, wyjątki, loot a poziom, poziom w UI, różnice między typami potworów. Wynik: `docs/levels.md`.
-- [ ] **M1 w praktyce** (przy okazji grania): autor ocenia receptury i koszt powielenia (pomoc: `report.py`,
-  pole `note`), odhacza checklistę M1. Wyzwalacz powrotu
-  [części potworów](decisions.md#części-potworów-według-wysiłku) do sprawdzenia.
+- [ ] **5. Research substancji** ([spec](spec/substancje.md#pytania-otwarte)): wybór źródeł w UI vanilli,
+  pozycja „dowolny alkohol” w menu, licznik i opis substancji w menu, tabele substancji z W1, szkic tabeli
+  „źródło → substancja” i kilku receptur. Wynik: odpowiedzi w specu i pytania do autora.
+- [ ] **M1 w praktyce** (przy okazji grania): autor odhacza checklistę M1. Ocena receptur powielania
+  odpada — zastąpi je [model substancji](spec/substancje.md).
 
 ## Do decyzji autora
 
 Ze specu (sekcja 6), w miarę postępu researchu: zależność od REDkit (po kroku 2); minimalna liczba kupców
 alkoholu na region i progi kosztowe (po kroku 3); limit skoku poziomów Geralta za jedno zadanie, zakres różnic
 między typami potworów, zasady dla wyjątków i sposób ukrycia poziomu w każdym miejscu UI (po kroku 4);
-rozszerzenie zakresu o zioła i inne obszary.
+rozszerzenie zakresu o zioła i inne obszary. Model substancji: [pytania w specu](spec/substancje.md#pytania-otwarte)
+(po kroku 5).
 
 ## Szlif
 

@@ -74,6 +74,11 @@ Consumables nie dostają premii stołu (+1 ponad max przy odnawianiu = dawka bez
 i bomby questowe dostają ją jak w vanilli (A3). Odrzucone: stół wyłączony dla wszystkich; warzenie przy stole
 daje max + 1 — dawka ponad limit to nowa mechanika.
 
+### Rzadkie składniki nie trafiają do sklepów
+Części potworów i mutageny nie dochodzą do asortymentu kupców: zielarze sprzedają zioła, karczmy i kupcy —
+alkohol i jedzenie, mistrzów alchemii w grze nie ma. Powód: wiarygodność świata — pięć mutagenów Katakana
+na półce to pięć zabitych Katakanów. Odrzucone: podaż rzadkich składników przez sklepy jako lek na grind.
+
 ### Wywar Wodnej Baby jak w vanilli
 Darmowa dawka przy nałożeniu i utrata opłaconej przy wygaśnięciu zostają (A3).
 
