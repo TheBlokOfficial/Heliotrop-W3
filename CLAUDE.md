@@ -1,6 +1,6 @@
-# ConsumableAlchemy — współpraca
+# Heliotrop — współpraca
 
-Jak pracujemy nad projektem. Czym jest projekt (słownik, zasady produktu, środowisko, konwencje, pułapki
+Jak pracujemy nad projektem. Czym jest projekt (moduły, zasady, słownik, środowisko, konwencje, pułapki
 kompilatora): @README.md. Stan prac i następny krok: [docs/roadmap.md](docs/roadmap.md).
 
 ## Role
@@ -39,12 +39,12 @@ kompilatora): @README.md. Stan prac i następny krok: [docs/roadmap.md](docs/roa
 - **Uwagi autora** po teście poprawiasz od razu, gdy to błąd; szlif (działa, ale mogłoby być lepiej) idzie
   jednym zdaniem do sekcji „Szlif” w roadmapie (utwórz ją, gdy jej nie ma).
 - **Dokumenty przy pracy:** roadmapę i rozstrzygnięcia aktualizujesz raz na wycinek, przy scaleniu, jednym
-  commitem; `docs/architecture.md` i checklistę w `docs/testing.md` — w gałęzi, która zmienia kod.
+  commitem; dokument modułu i checklistę w `docs/testing.md` — w gałęzi, która zmienia kod.
 - **Git:** każdy wykonawca pracuje we własnej gałęzi i worktree; główny katalog stoi zawsze na `main`.
   Scalenie do `main`: zmiany samych narzędzi i dokumentów — po przeglądzie i zielonej bramce, bez pytania;
   zmiany kodu moda — po potwierdzeniu autora (co najmniej: kompiluje się w grze). Potem usunięcie worktree
   i gałęzi. **Push tylko na wyraźne polecenie autora** — repo jest publiczne
-  (https://github.com/TheBlokOfficial/ConsumableAlchemy), wszystko, co commitujesz, jest jawne. Commity
+  (https://github.com/TheBlokOfficial/Heliotrop), wszystko, co commitujesz, jest jawne. Commity
   małe i logiczne, po angielsku. Autor commitów: `TheBlokOfficial <tomasznosal.mail@proton.me>` (lokalny
   config repo, wspólny dla worktree).
 - **Ustawienia sesji** (`.claude/settings.json`): worktree z HEAD, wyłączone zbędne narzędzia, bez auto-memory.
@@ -68,10 +68,9 @@ Długość odpowiedzi zależy od sytuacji, nie od tego, ile się wydarzyło:
 | Plik | Co zawiera | Zalecana długość |
 |---|---|---|
 | `CLAUDE.md` | współpraca: role, przebieg pracy, komunikacja, zasady dokumentów | ok. 90 linii |
-| `README.md` | projekt: słownik, zasady produktu, środowisko, struktura, konwencje, pułapki kompilatora | ok. 100 linii |
-| `docs/architecture.md` | jak mod działa: punkty zaczepienia, mechanika vanilli, degradacja | ok. 100 linii |
-| `docs/decisions.md` | rozstrzygnięcia z powodem, zwłaszcza odrzucone kierunki | wpis ok. 6 linii |
-| `docs/recipes.md` | dane receptur z gry, narzędzia `tools/recipes/`, obecna tabela | ok. 60 linii |
+| `README.md` | projekt: moduły, zasady, słownik, środowisko, struktura, konwencje, pułapki kompilatora | ok. 100 linii |
+| `docs/<moduł>.md` | jak moduł działa: skrypty, punkty zaczepienia, mechanika vanilli, dane, narzędzia (`alchemy.md`; `economy.md` i `levels.md` powstaną z modułem) | ok. 130 linii |
+| `docs/decisions.md` | rozstrzygnięcia z powodem, zwłaszcza odrzucone kierunki; sekcje według modułów | wpis ok. 6 linii |
 | `docs/testing.md` | checklista bieżącego wycinka, test dymny, pułapki testowe | ok. 60 linii |
 | `docs/roadmap.md` | co dalej: to, czego nie zbudowano; pytania do autora; Szlif | ok. 70 linii |
 | `docs/spec/` | koncepcja etapu przed budową; po zakończeniu etapu usuwana | — |
@@ -80,8 +79,8 @@ Kod jest źródłem prawdy; dokument jest tam, gdzie kod nie wystarcza. Wiedza o
 w tych plikach, nie w pamięci asystenta. Długość (wiersze ok. 110 znaków) to wskazówka: przekroczenie to
 sygnał do przeglądu, nie powód do skracania kosztem jasności, powodu czy informacji.
 - Stan, nie historia: bez dat, numerów sesji i słów „dziś”, „na razie”, „wcześniej”. Historię opisuje git.
-- Rzecz ma jedno miejsce: mechanizm w architekturze, powód w rozstrzygnięciach, plan w roadmapie, dane
-  receptur w recipes.md; gdzie indziej tylko odsyłacz. Zmieniając regułę, szukaj jej słów we wszystkich
+- Rzecz ma jedno miejsce: mechanizm i dane w dokumencie modułu, powód w rozstrzygnięciach, plan w roadmapie;
+  gdzie indziej tylko odsyłacz. Zmieniając regułę, szukaj jej słów we wszystkich
   dokumentach. Rozstrzygnięcia nie odsyłają do specu — spec znika po etapie.
 - Pojęcie ma jedną nazwę ze słownika. „X nie ma” podaje powód albo odsyła do rozstrzygnięcia. Punkt to jedna
   myśl, do ok. 60 słów. Odwołanie do vanilli: nazwa funkcji plus `plik:linia` jako podpowiedź.

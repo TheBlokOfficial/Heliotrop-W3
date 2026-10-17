@@ -1,4 +1,4 @@
-"""recipes_table.json -> ConsumableAlchemy_recipes_table.ws (recipes are hand-edited, see docs/decisions.md).
+"""recipes_table.json -> Heliotrop_Alchemy_recipes_table.ws (recipes are hand-edited, see docs/decisions.md).
 
 python generate.py [--check]
 
@@ -12,8 +12,8 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE = os.path.join(HERE, 'recipes_table.json')
-OUT = os.path.join(HERE, '..', '..', 'src', 'modConsumableAlchemy', 'content', 'scripts', 'local',
-                   'ConsumableAlchemy_recipes_table.ws')
+OUT = os.path.join(HERE, '..', '..', 'src', 'modHeliotrop', 'content', 'scripts', 'local',
+                   'Heliotrop_Alchemy_recipes_table.ws')
 KINDS = ('potion', 'bomb', 'decoction')
 FIELDS = ('item', 'family', 'level', 'kind', 'full', 'copy', 'note')
 NAME_RE = re.compile(r"^[A-Za-z0-9 _\-.]+$")         # safe inside a 'name' literal
@@ -68,7 +68,7 @@ def validate(table):
 def func_names(keys):
     names, used = {}, set()
     for key in keys:
-        base = 'CA_TableRecipe_' + re.sub(r'\W+', '_', key.replace('Recipe for ', '')).strip('_')
+        base = 'HT_TableRecipe_' + re.sub(r'\W+', '_', key.replace('Recipe for ', '')).strip('_')
         name, i = base, 2
         while name in used:
             name, i = '%s_%d' % (base, i), i + 1
@@ -77,7 +77,7 @@ def func_names(keys):
     return names
 
 def ingredients(lst, indent):
-    return ["%sCA_AddTableIngredient(ingredients, '%s', %d);" % (indent, n, q) for n, q in lst]
+    return ["%sHT_AddTableIngredient(ingredients, '%s', %d);" % (indent, n, q) for n, q in lst]
 
 def generate(table):
     keys = sorted(table, key=lambda k: (KINDS.index(table[k]['kind']), natural(table[k]['family']),
@@ -85,27 +85,27 @@ def generate(table):
     fn = func_names(keys)
     L = [
         '/***********************************************************************/',
-        '/** \tConsumableAlchemy - recipe table',
+        '/** \tHeliotrop / Alchemy - recipe table',
         '/***********************************************************************/',
         '',
         '// GENERATED FILE - DO NOT EDIT BY HAND.',
         '// Source: tools/recipes/recipes_table.json, generator: tools/recipes/generate.py.',
         '',
         '// Full (first brew) or copy recipe from the table. False if the recipe is not in the table.',
-        'function CA_GetTableIngredients(recipeName : name, isCopy : bool, out ingredients : array<SItemParts>) : bool',
+        'function HT_GetTableIngredients(recipeName : name, isCopy : bool, out ingredients : array<SItemParts>) : bool',
         '{',
         '\tingredients.Clear();',
         '',
     ]
     for k in KINDS:
-        L.append('\tif(CA_GetTableIngredients_%s(recipeName, isCopy, ingredients))' % k.capitalize())
+        L.append('\tif(HT_GetTableIngredients_%s(recipeName, isCopy, ingredients))' % k.capitalize())
         L.append('\t\treturn true;')
         L.append('')
     L += [
         '\treturn false;',
         '}',
         '',
-        'function CA_AddTableIngredient(out ingredients : array<SItemParts>, itemName : name, quantity : int)',
+        'function HT_AddTableIngredient(out ingredients : array<SItemParts>, itemName : name, quantity : int)',
         '{',
         '\tvar ing : SItemParts;',
         '',
@@ -117,7 +117,7 @@ def generate(table):
     ]
     for k in KINDS:
         L += [
-            'function CA_GetTableIngredients_%s(recipeName : name, isCopy : bool, out ingredients : array<SItemParts>) : bool' % k.capitalize(),
+            'function HT_GetTableIngredients_%s(recipeName : name, isCopy : bool, out ingredients : array<SItemParts>) : bool' % k.capitalize(),
             '{',
             '\tswitch(recipeName)',
             '\t{',

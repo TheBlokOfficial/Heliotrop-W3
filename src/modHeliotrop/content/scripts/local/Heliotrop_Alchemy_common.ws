@@ -1,11 +1,11 @@
 /***********************************************************************/
-/** 	ConsumableAlchemy - shared helpers
+/** 	Heliotrop / Alchemy - shared helpers
 /***********************************************************************/
 
 // Potions, decoctions and bombs use the consumable system. Oils, quest items
 // and infinite-ammo items keep the vanilla singleton behaviour.
 // Dose limits are vanilla (item 'ammo' attribute + vanilla bonuses).
-function CA_IsConsumableItemName(itemName : name) : bool
+function HT_IsConsumableItemName(itemName : name) : bool
 {
 	var dm : CDefinitionsManagerAccessor;
 
@@ -30,7 +30,7 @@ function CA_IsConsumableItemName(itemName : name) : bool
 
 // Shown instead of the vanilla "already cooked" text when a consumable has all its doses.
 // No .w3strings can be built, so the language is picked here (PL, anything else EN).
-function CA_FullStockText() : string
+function HT_FullStockText() : string
 {
 	if(GetCurrentTextLocCode() == "PL")
 		return "Masz już wszystkie dawki";
@@ -39,13 +39,13 @@ function CA_FullStockText() : string
 }
 
 // True when the player owns this consumable with doses at or above the limit.
-function CA_IsFullStock(itemName : name) : bool
+function HT_IsFullStock(itemName : name) : bool
 {
 	var inv : CInventoryComponent;
 	var items : array<SItemUniqueId>;
 	var i : int;
 
-	if(!CA_IsConsumableItemName(itemName))
+	if(!HT_IsConsumableItemName(itemName))
 		return false;
 
 	inv = thePlayer.inv;
@@ -60,10 +60,10 @@ function CA_IsFullStock(itemName : name) : bool
 }
 
 @addMethod(CInventoryComponent)
-function CA_IsConsumableItem(itemID : SItemUniqueId) : bool
+function HT_IsConsumableItem(itemID : SItemUniqueId) : bool
 {
 	if(GetEntity() != thePlayer)
 		return false;
 
-	return CA_IsConsumableItemName(GetItemName(itemID));
+	return HT_IsConsumableItemName(GetItemName(itemID));
 }

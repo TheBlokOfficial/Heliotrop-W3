@@ -1,5 +1,5 @@
-# Game data extracted from the game's bundles (CD PROJEKT RED) - regenerate with tools\recipes\bundle.py / recipes.py
-tools/recipes/x/
+# Game data extracted from the game's bundles (CD PROJEKT RED) - regenerate with tools\gamedata\bundle.py / tools\recipes\recipes.py
+tools/gamedata/x/
 tools/recipes/data.json
 tools/recipes/report.html
 

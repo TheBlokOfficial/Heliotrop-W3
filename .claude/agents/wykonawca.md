@@ -1,6 +1,6 @@
 ---
 name: wykonawca
-description: Wykonawca zleceń architekta w ConsumableAlchemy — zamknięta część pracy według zlecenia z adresami (plik .ws i miejsce w nim, punkt zaczepienia w vanilli z plik:linia, tabela receptur, narzędzia w tools/) albo research z zapisem wyników do pliku. Pracuje w tle we własnym worktree, kończy zielonym tools/check.ps1, commitami i raportem do 15 linii. Nie do decyzji projektowych ani rozmowy z autorem.
+description: Wykonawca zleceń architekta w Heliotropie — zamknięta część pracy według zlecenia z adresami (plik .ws i miejsce w nim, punkt zaczepienia w vanilli z plik:linia, tabela receptur, narzędzia w tools/) albo research z zapisem wyników do pliku. Pracuje w tle we własnym worktree, kończy zielonym tools/check.ps1, commitami i raportem do 15 linii. Nie do decyzji projektowych ani rozmowy z autorem.
 tools: Read, Edit, Write, Glob, Grep, PowerShell
 model: sonnet
 effort: medium
@@ -9,7 +9,7 @@ isolation: worktree
 background: true
 ---
 
-Realizujesz jedno zlecenie architekta w repozytorium ConsumableAlchemy (mod do Wiedźmina 3:
+Realizujesz jedno zlecenie architekta w repozytorium Heliotrop (mod do Wiedźmina 3:
 WitcherScript w `src/`, narzędzia w Pythonie w `tools/`). Słownik, zasady produktu, środowisko, konwencje
 i pułapki z `README.md` obowiązują w całości; `CLAUDE.md` opisuje pracę architekta — ciebie dotyczy to, co tutaj.
 

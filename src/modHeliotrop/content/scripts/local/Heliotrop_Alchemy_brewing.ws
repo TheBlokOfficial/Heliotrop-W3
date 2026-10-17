@@ -1,8 +1,8 @@
 /***********************************************************************/
-/** 	ConsumableAlchemy - alchemy menu (crafting)
+/** 	Heliotrop / Alchemy - alchemy menu (crafting)
 /***********************************************************************/
 
-// Vanilla, but an owned consumable returns its copy recipe (see ConsumableAlchemy_recipes.ws).
+// Vanilla, but an owned consumable returns its copy recipe (see Heliotrop_Alchemy_recipes.ws).
 // CanCookRecipe, CookItem and GetRequiredIngredients all read recipes through here.
 @replaceMethod(W3AlchemyManager)
 function GetRecipe(recipeName : name, out ret : SAlchemyRecipe) : bool
@@ -14,7 +14,7 @@ function GetRecipe(recipeName : name, out ret : SAlchemyRecipe) : bool
 		if(recipes[i].recipeName == recipeName)
 		{
 			ret = recipes[i];
-			ret.requiredIngredients = CA_GetRecipeIngredients(ret);
+			ret.requiredIngredients = HT_GetRecipeIngredients(ret);
 			return true;
 		}
 	}
@@ -32,7 +32,7 @@ function GetRecipes(forceAll : bool) : array<SAlchemyRecipe>
 	ret = wrappedMethod(forceAll);
 
 	for(i=0; i<ret.Size(); i+=1)
-		ret[i].requiredIngredients = CA_GetRecipeIngredients(ret[i]);
+		ret[i].requiredIngredients = HT_GetRecipeIngredients(ret[i]);
 
 	return ret;
 }
@@ -45,10 +45,10 @@ function CreateItem( recipeIndex : int )
 	// A brew attempt at a full stock gets its own notification instead of the vanilla
 	// "already cooked" one (which in vanilla means "brewed for good").
 	if(recipeIndex >= 0 && recipeIndex < m_recipeList.Size() && bCouldCraft
-		&& CA_IsFullStock(m_recipeList[recipeIndex].cookedItemName)
+		&& HT_IsFullStock(m_recipeList[recipeIndex].cookedItemName)
 		&& m_alchemyManager.CanCookRecipe(m_recipeList[recipeIndex].recipeName) == EAE_CannotCookMore)
 	{
-		showNotification(CA_FullStockText());
+		showNotification(HT_FullStockText());
 		OnPlaySoundEvent("gui_global_denied");
 		return;
 	}
@@ -61,7 +61,7 @@ function CreateItem( recipeIndex : int )
 		UpdateItemsById(recipeIndex);
 }
 
-// Vanilla, except the cantCookReason of a consumable at full stock is CA_FullStockText().
+// Vanilla, except the cantCookReason of a consumable at full stock is HT_FullStockText().
 // Replaced because the entry array goes to Flash inside the method and cantCookReason is
 // set there; canCookStatus stays untouched (the menu filters read it).
 @replaceMethod(CR4AlchemyMenu)
@@ -184,8 +184,8 @@ function PopulateData()
 
 		if (canCraftResult != EAE_NoException)
 		{
-			if (canCraftResult == EAE_CannotCookMore && CA_IsFullStock(recipe.cookedItemName))
-				l_DataFlashObject.SetMemberFlashString( "cantCookReason", CA_FullStockText());
+			if (canCraftResult == EAE_CannotCookMore && HT_IsFullStock(recipe.cookedItemName))
+				l_DataFlashObject.SetMemberFlashString( "cantCookReason", HT_FullStockText());
 			else
 				l_DataFlashObject.SetMemberFlashString( "cantCookReason", GetLocStringByKeyExt(AlchemyExceptionToString(canCraftResult)));
 		}
@@ -236,7 +236,7 @@ function CanCookRecipe(recipeName : name, optional ignorePlayerState:bool) : EAl
 	}
 
 	itemType = GetItemNameWithoutLevelAsString(recipe.cookedItemName);
-	isConsumable = CA_IsConsumableItemName(recipe.cookedItemName);
+	isConsumable = HT_IsConsumableItemName(recipe.cookedItemName);
 
 	if( theGame.GetDefinitionsManager().IsItemSingletonItem(recipe.cookedItemName) )
 	{
@@ -297,7 +297,7 @@ function CookItem(recipeName : name)
 
 	wrappedMethod(recipeName);
 
-	if(!GetRecipe(recipeName, recipe) || !CA_IsConsumableItemName(recipe.cookedItemName))
+	if(!GetRecipe(recipeName, recipe) || !HT_IsConsumableItemName(recipe.cookedItemName))
 		return;
 
 	inv = thePlayer.inv;
