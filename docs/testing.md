@@ -22,6 +22,9 @@ Receptury:
 - [ ] Jaskółka 1 nieodblokowana → pełna receptura (`Dwarven spirit`, 5× `Celandine`, `Drowner brain`); zaraz
   po uwarzeniu prawy panel pokazuje powielenie, bez zamykania menu.
 - [ ] Mikstura z 0 dawek → receptura powielania; warzenie przy 0/x i 1/3 zabiera jej składniki i daje max.
+- [ ] Posiadany Kot 2 (start dodatku albo po ulepszeniu) → Kot 1 w menu i w tooltipie z recepturą powielania
+  (`Dwarven spirit`, 2× `Berbercane fruit`, `Allspice root`).
+- [ ] Puszczyk 1 posiadany → powielenie: `Dwarven spirit`, 2× `Verbena`, bez jadu krabopająka.
 - [ ] Ponowne warzenie poz. 2 i 3 bez przedmiotu niższego poziomu mikstury (Jaskółka 2: `Alcohest`,
   3× `Celandine`, 2× `Drowner brain`); poz. 3: `Alcohest` zamiast `White Gull 1`.
 - [ ] Wywar: medytacja go nie odnawia; po wypiciu da się uwarzyć ponownie; przy 1/1 „Masz już wszystkie dawki”.

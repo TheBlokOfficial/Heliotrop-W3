@@ -41,7 +41,8 @@ Consumable = singleton **i** (bomba (`category == petard`) **lub** tag `Potion` 
 
 `HT_GetRecipeIngredients(recipe)` zwraca składniki, które gracz płaci teraz: `HT_GetTableIngredients(name,
 isCopy, out ingredients)` z generowanej tabeli. `isCopy` = przedmiot odblokowany (`HT_IsCopyRecipe`:
-consumable i `GetItemQuantityByName > 0`) → receptura powielania, inaczej pełna. Receptury spoza tabeli (oleje,
+consumable i `GetItemQuantityByName > 0` albo w ekwipunku ten sam przedmiot wyższego poz., po nazwie „Rodzina N”;
+wywary bez poziomów) → receptura powielania, inaczej pełna. Receptury spoza tabeli (oleje,
 questowe) → vanillowe `requiredIngredients`. Klucz: nazwa receptury (`name_name` z XML, `Recipe for Swallow 1`).
 
 Generowany plik: dyspozytor → po jednej funkcji ze `switch` na `name` na rodzaj (`_Potion` / `_Bomb` /
@@ -132,5 +133,6 @@ Pełna receptura = vanilla. Powielenie według [rozstrzygnięć](decisions.md#re
 w bombach proszek `Saltpetre` / `Stammelfords dust` / `Alchemists powder`) + 1–3 składniki, w tym sygnaturowy
 wspólny dla poziomów rodziny; `White Gull 1` → `Alcohest`; mutagen tylko w wywarach południcy i nocnicy.
 `validate.py`: 0 błędów, 0 ostrzeżeń. Wyjątki: powielenie Białego Miodu 1 = pełna (ma tylko dwa składniki);
+powielenie Puszczyka 1 bez części potwora (przychodzi w prologu, składniki od zielarki w Białym Sadzie);
 wywar 15 ma jeden składnik poza alkoholem. Alkohol: 1 sztuka na każde warzenie (vanilla: 1 na medytację);
 `Dwarven spirit` w 20 sklepach, `Alcohest` w 21.
