@@ -56,7 +56,7 @@ M1 Alchemia:
   kryterium: `HT_IsConsumableItemName`).
 - **Dawki** i **limit** — vanillowe `ammo_current` i `SingletonItemGetMaxAmmo`. **Pełna kieszeń** = dawki ≥ limit.
 - **Odblokowanie** — pierwsze warzenie przedmiotu, za **recepturę pełną**. Przedmiot odblokowany = posiadany
-  w ekwipunku, także z 0 dawek.
+  w ekwipunku, także z 0 dawek, albo posiadany w wyższym poziomie mikstury.
 - **Powielenie** — każde kolejne warzenie, za krótszą **recepturę powielania** (w kodzie `copy` / `isCopy`).
 - **Tabela receptur** — `tools/recipes/recipes_table.json`, źródło prawdy obu receptur każdego consumable.
 

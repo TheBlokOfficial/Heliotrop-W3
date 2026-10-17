@@ -50,7 +50,8 @@ Pierwsze warzenie za pełną recepturę, każde kolejne za krótszą. Powód: in
 potworów, rzadkie minerały) byłoby kilkukrotnie droższe niż jednorazowe w vanilli. Sygnałem jest sama lista
 składników — precedens vanilli: poziomy mikstur 1/2/3 mają różne listy bez wyjaśnień. Odblokowanie =
 posiadanie przedmiotu, także z 0 dawek: bez danych w zapisie, a mikstur nie da się sprzedać ani wyrzucić.
-Pozyskanie poza warzeniem też odblokowuje. Odrzucone: znacznik `isNew` — menu alchemii go nie rysuje.
+Pozyskanie poza warzeniem też odblokowuje, posiadanie wyższego poziomu mikstury — też (ulepszenie zużywa
+niższy poziom; starty dodatków dają poz. 2 z recepturą poz. 1). Odrzucone: znacznik `isNew` — menu alchemii go nie rysuje.
 
 ### Warzenie tylko w menu alchemii
 Odrzucone: medytacja warzy z zapasu składników — ciche zabieranie składników jest niejawne i myli.
